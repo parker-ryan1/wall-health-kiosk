@@ -1,0 +1,16 @@
+partdown 3
+part "Lane cover" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#eef1ee"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // Closes the front of both lanes, so nothing reaches the wheels. Slots show the stock when the door is open.
+  sketch plan on xz(117.1 mm) {
+    sheet = rect(103.2 mm, 158.5 mm, center: [51.7 mm, 264.2 mm], corner: 1.5 mm)
+    windows = repeat(slot(from: [0, 230 mm], to: [0, 326 mm], width: 10 mm), at: [[25.8 mm, 0], [77.4 mm, 0]])
+    screws = repeat(circle(d: 3.4 mm), at: [[4 mm, 339 mm], [47.6 mm, 339 mm], [55.6 mm, 339 mm], [99.2 mm, 339 mm], [4 mm, 192 mm], [47.6 mm, 192 mm], [55.6 mm, 192 mm], [99.2 mm, 192 mm]])
+    outline = sheet - windows - screws
+  }
+  sheet = extrude(plan, 1.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,79 @@
+{
+ "title": "Leaning on the side cup",
+ "format": "5.160",
+ "target": 2,
+ "body": "caddy",
+ "inputs": [
+  "arm_cuff.mass + thermometer.mass"
+ ],
+ "partMaterial": "ABS-like resin",
+ "madeFor": {
+  "loads": "source=d1xxngag2166136261;axis=z;parts=0k7kk,2,1 1t0rn,1,0 20aox,1,1 2bns9,1,0 2so3c,1,0 31nq7,4,0 31pja,8,0 3iv3f,1,0 40t0x,1,0 4h9r5,2,0 4oqnp,1,0 66mmr,1,0 68hwa,8,0 87kg4,1,0 8ddmh,1,0 9zuns,2,0 aitkd,1,0 aiw8g,1,0 b1c46,1,1 c7i89,1,0 cvlg0,1,0 ddkj2,2,0 dm4tu,1,0 ew7kc,1,0 fhec9,6,0 fshc5,1,0 gp3ep,1,0 hsgvf,1,0 imuje,1,0 j7fgz,1,0 jipy9,1,0 mqyj3,2,0 oh5if,1,0 ol8sp,1,0 p1ejs,1,0 pdnpq,1,0 rvfg0,1,0 td6vj,1,0 w3ryk,1,0 w67ba,1,1 x2s92,1,0 x6cjd,2,0 yk7b0,2,0 z1rmq,4,0 zgv6h,1,0 zpyu8,1,0;0k7kk:contact=126.7,213,126.7,126.7 -116,0,-116,-116 115,200,115,200;20aox:contact=126.7,213,135.1,209 -116,0,-80.5,-6.5 115,200,118.5,200;b1c46:contact=126.7,213,126.7,126.7 -116,0,-116,0 115,200,115,200;w67ba:contact=126.7,213,137.7,164.7 -116,0,-111.1,-91.1 115,200,117.6,200;b1c46:material=Birch plywood;arm_cuff.mass + thermometer.mass @ arm_cuff.mass:g1:140 thermometer.mass:g1:30 @ arm_cuff.mass+thermometer.mass=170;20aox:layout=10400,0,172,-43.5,188.5,86.3,116,85;w67ba:layout=4050,0,151.2,-101.1,192.6,86.3,116,85;making=bxlo5g;weighed=19u0lgi,qhhciq 1a3xdbl,qhhciq;#=1h0pbva",
+  "touches": "0=0;1=0;2=0;3=0;4=0;5=0;6=1;6:b1c46=1;7=0",
+  "strength": "formed=",
+  "answer": "source=d1xxngag2166136261;axis=z;solid=1291796833;strength=988332450;up=[0,0,1];asked=334165552;seconds=41",
+  "edges": "1mxjajk=x 211.9~211.9 126.7~213 near max:213 min0:210.2,y -43.5~-43.5 -116~0 middle max1:-66 min2:-20.6,z 200~200 200~200 near min:200 min:200|room flat [-1,0,0] from [210.2,-66,117.4] to [210.2,-20.6,200] 0t7z-eg3q-63-78oz-3njt-@3w5h|room concave [0,0,-1] from [192.2,-84,117.4] to [210.2,-66,200] 0t7z-gplw-129-8jdz-sbd0-@7d37|room concave [0,0,-1] from [192.2,-20.6,117.4] to [210.2,-2.6,200] 0t7z-qg5m-137-6lix-6h2l-@i5ta"
+ },
+ "partBox": [
+  [126.7,-116,115],
+  [213,0,200]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "3600 s",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "screws hole [1,0,0] from [126.7,-15.1,189.9] to [134.7,-10.9,194.1] 0t7z-acx6-314-x6hh-rbh5-@p8lg"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "screws hole [1,0,0] from [126.7,-15.1,171.9] to [134.7,-10.9,176.1] 0t7z-5rdq-314-tc1p-rbh5-@qtuz"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "screws hole [1,0,0] from [126.7,-45.1,181.9] to [133.8,-40.9,186.1] 0t7z-hbu7-314-tc1p-x6hh-@pldu"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "screws hole [1,0,0] from [126.7,-77.1,189.9] to [134.7,-72.9,194.1] 0t7z-m0tt-314-qev3-9s8n-@nujd"
+   ]
+  },
+  {
+   "name": "Screw 5",
+   "faces": [
+    "screws hole [1,0,0] from [126.7,-77.1,171.9] to [134.7,-72.9,176.1] 0t7z-uocd-314-ikfr-9s8n-@3dlc"
+   ]
+  },
+  {
+   "name": "Screw 6",
+   "faces": [
+    "screws hole [1,0,0] from [126.7,-103.1,181.9] to [133.8,-98.9,186.1] 0t7z-9r7u-314-ikfr-qev3-@4yzr"
+   ]
+  },
+  {
+   "name": "Foot",
+   "faces": [
+    "bands flat [-1,0,0] from [126.7,-115.5,115] to [126.7,-0.5,123] 0t7z-m3x4-100-rhsd-@nacg"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Leaning",
+   "faces": [
+    "cup flat [0,0,1] from [126.7,-116,200] to [213,0,200] 0t7z-lpm3-18-@hfsw"
+   ],
+   "spot": ["211.9 mm","-43.5 mm","200 mm"],
+   "force": [0,0,"-100 N"]
+  }
+ ]
+}

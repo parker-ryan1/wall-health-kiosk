@@ -1,0 +1,80 @@
+partdown 3
+part "Door" {
+  use monitor = part("monitor.part")
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#14171a"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  param width = 282.4 mm "Width"
+  param height = 576.8 mm "Height"
+  param half: count = 0 in 0..1 "0 lower half, 1 upper half"
+  param eye_z = 530 mm "Height of the camera"
+  let mid = 315 mm
+  let pin_x = -145.7 mm
+  let open_w = monitor.w - 7 mm
+  let open_h = monitor.h - 7 mm
+  let post_x = monitor.w / 2 + 7 mm
+  // One black face. The screen sits behind a 3.5 mm lip.
+  sketch plan on xz(143 mm) {
+    all = rect(width, height, center: [0, height / 2 - 4.7 mm], corner: 5 mm)
+    screen = rect(open_w, open_h, center: [0, mid], corner: 4 mm)
+    low = rect(256.8 mm, 93 mm, center: [0, 54.5 mm])
+    lens = circle(d: 14 mm, center: [0, eye_z])
+    sound = repeat(circle(d: 2 mm), at: [[-27 mm, eye_z], [27 mm, eye_z]])
+    lock = circle(d: 19.3 mm, center: [103 mm, eye_z])
+    screws = repeat(circle(d: 3.4 mm), at: [[-90 mm, 1.6 mm], [90 mm, 1.6 mm]])
+    outline = all - screen - low - lens - sound - lock - screws
+  }
+  face = extrude(plan, 2.8 mm)
+  // The skirt meets the cabinet all round. It is thicker on the hinge side.
+  sketch skirt_plan on xz(126.3 mm) { skirt = rect(width, height, center: [0, height / 2 - 4.7 mm], corner: 5 mm) - rect(width - 4.6 mm, height - 4 mm, center: [0.3 mm, height / 2 - 4.7 mm], corner: 3 mm) }
+  skirt = extrude(skirt_plan, 17.2 mm)
+  // Tubes guide the two tamper-resistant screws.
+  sketch tube_plan on xz(126.3 mm) { tubes = repeat(circle(d: 8 mm) - circle(d: 3.4 mm), at: [[-90 mm, 1.6 mm], [90 mm, 1.6 mm]]) & rect(250 mm, 20 mm, center: [0, 5.4 mm]) }
+  tubes = extrude(tube_plan, 17.2 mm)
+  // Behind the drop-down panel, only the tray and the cubby can be reached.
+  sketch low_plan on xz(138.6 mm) { plate = rect(259 mm, 98.5 mm, center: [0, 54.5 mm]) - rect(95 mm, 84.8 mm, center: [-69.5 mm, 57.2 mm], corner: 3 mm) - rect(134 mm, 82 mm, center: [59.5 mm, 51 mm], corner: 4 mm) - repeat(circle(d: 3.4 mm), at: [[-90 mm, 1.6 mm], [90 mm, 1.6 mm]]) }
+  low_plate = extrude(low_plan, 2.3 mm)
+  sketch step_plan on xz(138.6 mm) { step = rect(259 mm, 3 mm, center: [0, 102.3 mm]) + rect(259 mm, 3 mm, center: [0, 6.4 mm]) + repeat(rect(2.6 mm, 98 mm), at: [[-129.7 mm, 54.5 mm], [129.7 mm, 54.5 mm]]) - repeat(circle(d: 3.4 mm), at: [[-90 mm, 1.6 mm], [90 mm, 1.6 mm]]) }
+  step = extrude(step_plan, 6 mm)
+  // A collar keeps the monitor from sliding. Gaps at its top and bottom let the plugs out.
+  sketch collar_plan on xz(143 mm) { collar = rect(monitor.w + 6 mm, monitor.h + 6 mm, center: [0, mid]) - rect(monitor.w + 2 mm, monitor.h + 2 mm, center: [0, mid]) - rect(130 mm, 500 mm, center: [0, mid]) }
+  collar = extrude(collar_plan, 9 mm, down: true)
+  // Posts for the two clamp bars.
+  sketch post_plan on xz(143 mm) { posts = repeat(circle(d: 9 mm), at: [[-post_x, mid - 110 mm], [post_x, mid - 110 mm], [-post_x, mid + 110 mm], [post_x, mid + 110 mm]]) }
+  posts = extrude(post_plan, 12.5 mm, down: true)
+  sketch nut_plan on xz(142.8 mm) { nuts = repeat(circle(d: 2.5 mm), at: [[-post_x, mid - 110 mm], [post_x, mid - 110 mm], [-post_x, mid + 110 mm], [post_x, mid + 110 mm]]) }
+  bar_nuts = cut(nut_plan, depth: 13 mm)
+  // Two shelves hold the webcam, with foam and a cable tie round them.
+  sketch shelf_plan on xz(143 mm) { shelves = repeat(rect(80 mm, 2.5 mm), at: [[0, eye_z - 18.3 mm], [0, eye_z + 18.3 mm]]) }
+  shelves = extrude(shelf_plan, 22 mm, down: true)
+  // CAMERA names the shutter. The rest is engraved so the emergency numbers stay readable with the power off and the panel open.
+  sketch words on face.front {
+    one = text("EMERGENCY  CALL 911", height: 7.5 mm, font: bold, at: [0, 120.5 mm], align: center)
+    three = text("CAMERA", height: 5 mm, font: bold, at: [0, 501 mm], align: center)
+    two = text("POISON CONTROL  1-800-222-1222", height: 6 mm, font: bold, at: [0, 109 mm], align: center)
+  }
+  engraving = cut(words, depth: 0.6 mm)
+  color engraving.floor "#ffffff"
+  // Hinge knuckles, each just above one of the cabinet's.
+  sketch knuckle_a on xy(65.4 mm) { a = circle(d: 9 mm, center: [pin_x, -126 mm]) + rect(6 mm, 16 mm, center: [pin_x + 3 mm, -134.4 mm]) }
+  knuckle = extrude(knuckle_a, 25 mm)
+  sketch knuckle_b on xy(225.4 mm) { a = circle(d: 9 mm, center: [pin_x, -126 mm]) + rect(6 mm, 16 mm, center: [pin_x + 3 mm, -134.4 mm]) }
+  knuckle_2 = extrude(knuckle_b, 25 mm)
+  sketch knuckle_c on xy(365.4 mm) { a = circle(d: 9 mm, center: [pin_x, -126 mm]) + rect(6 mm, 16 mm, center: [pin_x + 3 mm, -134.4 mm]) }
+  knuckle_3 = extrude(knuckle_c, 25 mm)
+  sketch knuckle_d on xy(505.4 mm) { a = circle(d: 9 mm, center: [pin_x, -126 mm]) + rect(6 mm, 16 mm, center: [pin_x + 3 mm, -134.4 mm]) }
+  knuckle_4 = extrude(knuckle_d, 25 mm)
+  sketch pin_plan on xy { pin = circle(d: 4.2 mm, center: [pin_x, -126 mm]) }
+  pins = cut(pin_plan)
+  // 2 mm pins for the drop-down panel go in from the sides.
+  sketch flap_pin_plan on yz { flap_pin = circle(d: 2.1 mm, center: [-143.9 mm, 12 mm]) }
+  flap_pins = cut(flap_pin_plan)
+  seam = split(by: xy(315 mm), half: half)
+  frame bar_low = place(origin: [0, 0, mid - 110 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bar_high = place(origin: [0, 0, mid + 110 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge = place(origin: [pin_x, -126 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flap_hinge = place(origin: [0, -143.9 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame lock_place = place(origin: [103 mm, -146 mm, eye_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

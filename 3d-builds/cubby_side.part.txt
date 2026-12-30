@@ -1,0 +1,12 @@
+partdown 3
+part "Cubby upright" {
+  use back = part("back.part")
+  material "Birch plywood" (density: 640 kg/m3, modulus: 6 GPa, yield: 14 MPa, ultimate: 30 MPa)
+  color "#ecebe6"
+  made by saw then drill then coat
+  or made by cnc_router
+  // Walls the blood pressure monitor off from the pill parts. Screwed up through the cabinet's bottom.
+  sketch plan on xy(8 mm) { board = rect(back.thick, 119.6 mm, center: [-18.2 mm + back.thick / 2, -78.2 mm]) }
+  board = extrude(plan, 85 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

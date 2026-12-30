@@ -1,0 +1,14 @@
+partdown 3
+part "Computer" {
+  mass 1.2 kg
+  color "#23272a"
+  bought
+  designation "Dell Wyse 5070 slim, used, 4 GB, with its power adapter"
+  // 184 x 184 x 35.6 and 1.2 kg are from the maker's sheet.
+  // rough: a plain block. Ports not drawn.
+  sketch plan on xz(22 mm) { body = rect(184 mm, 184 mm, center: [0, 465 mm], corner: 3 mm) }
+  body = extrude(plan, 35.6 mm)
+  sketch grille_plan on body.front { grille = repeat(slot(from: [-70 mm, 0], to: [70 mm, 0], width: 3 mm), at: row(from: [0, 420 mm], to: [0, 510 mm], count: 11)) }
+  grille = cut(grille_plan, depth: 0.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

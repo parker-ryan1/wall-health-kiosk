@@ -1,0 +1,29 @@
+partdown 3
+part "Pickup hatch" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#2fb3a6"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  param wheel_d = 54 mm "Diameter"
+  param tube_d = 34 mm in 33..34.5 mm "Dose tube diameter"
+  // Half a turn by hand carries one tube down to the tray. Local axes: z runs from the wall to the front, +y is up at rest.
+  sketch plan on xy(48 mm) { disc = circle(d: wheel_d) }
+  drum = extrude(plan, 68.4 mm)
+  // Room for one tube, closed at both ends.
+  sketch pocket_plan on xy(113.6 mm) { pocket = slot(from: [0, 6 mm], to: [0, 50 mm], width: tube_d + 1.4 mm) }
+  pocket = cut(pocket_plan, depth: 61.6 mm)
+  // Hollowed from the wall end to save resin.
+  sketch hollow_plan on xy(113.4 mm) { hollow = circle(d: 43 mm) & rect(50 mm, 20 mm, center: [0, -24.5 mm]) }
+  hollow = cut(hollow_plan, depth: 65.4 mm)
+  // A half-round step meets the chute's stop block at 0 and 180 degrees.
+  sketch step_plan on xy(51.8 mm) { step = (circle(d: 56 mm) - circle(d: 48.4 mm)) & rect(60 mm, 40 mm, center: [0, -15.8 mm]) }
+  step = cut(step_plan, depth: 3.8 mm)
+  // The beam looks through these only when the hatch is fully home and empty.
+  sketch beam_plan on xy(120 mm) { beam = circle(d: 3.6 mm, center: [0, 18 mm]) }
+  beam = cut(beam_plan, depth: 80 mm)
+  sketch boss_plan on xy(116.4 mm) { boss = circle(d: 21 mm) }
+  boss = extrude(boss_plan, 2.5 mm)
+  sketch knob_plan on boss.top { knob = rect(8 mm, 19 mm, corner: 2 mm) }
+  knob = extrude(knob_plan, 20 mm)
+  frame shaft = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

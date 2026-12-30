@@ -1,0 +1,22 @@
+partdown 3
+part "Pickup tray" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#f3efe7"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  let c = -69.5 mm
+  sketch plan on xz(45.5 mm) { box = rect(100 mm, 51.4 mm, center: [c, 37.9 mm], corner: 1.5 mm) }
+  box = extrude(plan, 92.5 mm)
+  // Open to the front for a hand, and to the top for the hatch.
+  sketch room_plan on box.front { room = rect(95.6 mm, 70 mm, center: [c, 50 mm], corner: 1.5 mm) }
+  room = cut(room_plan, depth: 88.7 mm)
+  sketch notch_plan on xz(52 mm) { notch = circle(d: 61 mm, center: [-49.5 mm, 89 mm]) }
+  notch = cut(notch_plan, depth: 8 mm)
+  // A low lip stops the tube rolling out.
+  sketch lip_plan on yz(c - 48 mm) { lip = rect(3.5 mm, 8.5 mm, center: [-136.2 mm, 18 mm], corner: 1.5 mm) }
+  lip = extrude(lip_plan, 96 mm)
+  sketch boss_plan on xz(45.5 mm) { bosses = repeat(circle(d: 16 mm), at: [[c - 36 mm, 48 mm], [c + 36 mm, 44 mm], [c, 28 mm]]) }
+  bosses = extrude(boss_plan, 27.5 mm, down: true)
+  screws = hole(room.floor, at: [[c - 36 mm, 48 mm], [c + 36 mm, 44 mm], [c, 28 mm]], d: 4.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

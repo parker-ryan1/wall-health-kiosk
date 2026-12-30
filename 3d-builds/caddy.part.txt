@@ -1,0 +1,35 @@
+partdown 3
+part "Side caddy" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#e9eaea"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // One cup for the rolled arm cuff and one for the thermometer. Neither is tied on.
+  sketch plan on xy(115 mm) { outline = round(rect(82 mm, 87 mm, center: [172 mm, -43.5 mm], corner: [1 mm, 20 mm, 20 mm, 1 mm]) + rect(38.2 mm, 116 mm, center: [150.1 mm, -58 mm], corner: [1 mm, 9 mm, 9 mm, 1 mm]), 1 mm) }
+  cup = extrude(plan, 85 mm)
+  sketch room_plan on cup.top { cuff_room = rect(76.4 mm, 81.4 mm, center: [172 mm, -43.3 mm], corner: 18 mm)
+    meter_room = rect(33 mm, 25 mm, center: [150.3 mm, -101.1 mm], corner: 7 mm) }
+  room = cut(room_plan, depth: 82.6 mm)
+  // Six wood screws hold it to the plywood side.
+  // Thicker along the screws at the top, and a foot at the bottom, where it leans on the plywood.
+  sketch band_plan on yz(131.5 mm) { bands = rect(115 mm, 34 mm, center: [-58 mm, 183 mm]) + rect(115 mm, 8 mm, center: [-58 mm, 119 mm]) }
+  bands = extrude(band_plan, 4.8 mm, down: true)
+  screws = hole(bands.end, at: [[13 mm, 192 mm], [13 mm, 174 mm], [43 mm, 184 mm], [75 mm, 192 mm], [75 mm, 174 mm], [101 mm, 184 mm]], d: 4.2 mm, depth: 8 mm)
+  // Windows through the walls save resin. The rim, corners and screw bands stay whole.
+  sketch front_plan on xz(140 mm) { front_windows = rect(11 mm, 50 mm, center: [150.3 mm, 151 mm], corner: 5 mm) + rect(13 mm, 46 mm, center: [191 mm, 149 mm], corner: 6 mm) }
+  front_windows = cut(front_plan, depth: 58 mm)
+  sketch rear_plan on xz(5 mm) { rear_windows = repeat(rect(22 mm, 50 mm, corner: 6 mm), at: [[153 mm, 151 mm], [184 mm, 151 mm]]) }
+  rear_windows = cut(rear_plan, depth: 6 mm)
+  sketch outer_plan on yz(214 mm) { outer_windows = repeat(rect(18 mm, 50 mm, corner: 6 mm), at: [[-26 mm, 151 mm], [-61 mm, 151 mm]]) + rect(11 mm, 46 mm, center: [-101.1 mm, 149 mm], corner: 5 mm) + circle(d: 9 mm, center: [-101 mm, 184 mm]) }
+  outer_windows = cut(outer_plan, depth: 50 mm)
+  sketch inner_plan on yz(136 mm) { inner_windows = repeat(rect(18 mm, 28 mm, corner: 7 mm), at: [[-28 mm, 141 mm], [-59 mm, 141 mm]]) + rect(11 mm, 28 mm, center: [-101.1 mm, 141 mm], corner: 5 mm) }
+  inner_windows = cut(inner_plan, depth: 10 mm)
+  // Shallow pockets behind the screw band, between the screws.
+  sketch band_light_plan on bands.end { band_light = repeat(rect(14 mm, 24 mm, corner: 3 mm), at: [[28 mm, 183 mm], [59 mm, 183 mm], [88 mm, 183 mm]]) }
+  band_light = cut(band_light_plan, depth: 3.4 mm)
+  // The floor is open under the cuff, which is too wide to fall through. The thermometer has only a small drain.
+  // A driver reaches the last screw through the small round hole.
+  drains = hole(cup.bottom, at: [[172 mm, 43.5 mm]], d: 44 mm)
+  drain_2 = hole(cup.bottom, at: [[150.3 mm, 101.1 mm]], d: 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

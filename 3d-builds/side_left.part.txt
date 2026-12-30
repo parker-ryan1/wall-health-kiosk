@@ -1,0 +1,25 @@
+partdown 3
+part "Left side" {
+  use back = part("back.part")
+  material "Birch plywood" (density: 640 kg/m3, modulus: 6 GPa, yield: 14 MPa, ultimate: 30 MPa)
+  color "#ecebe6"
+  made by saw then drill then coat
+  or made by cnc_router
+  // The medicine's space has its own low and high vents. The computer's air comes in by the two rows above its divider.
+  sketch plan on yz(-back.width / 2) {
+    board = rect(108 mm + back.thick, 551.4 mm + 2 * back.thick, center: [-126 mm + (108 mm + back.thick) / 2, 283.7 mm])
+    vents = repeat(circle(d: 5 mm), at: grid(center: [-72 mm, 330 mm], count: [10, 2], step: [9 mm, 9 mm]))
+    computer_air = repeat(circle(d: 5 mm), at: grid(center: [-72 mm, 371.5 mm], count: [10, 2], step: [9 mm, 9 mm]))
+    intake = repeat(circle(d: 5 mm), at: grid(center: [-74 mm, 140 mm], count: [7, 5], step: [9 mm, 9 mm]))
+    outline = board - vents - computer_air - intake
+  }
+  board = extrude(plan, back.thick, down: true)
+
+  frame hinge = place(origin: [-145.7 mm, -126 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_1 = place(origin: [-145.7 mm, -126 mm, 40 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_2 = place(origin: [-145.7 mm, -126 mm, 200 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_3 = place(origin: [-145.7 mm, -126 mm, 340 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_4 = place(origin: [-145.7 mm, -126 mm, 480 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame clock_place = place(origin: [-back.width / 2, -76 mm, 262 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Dispenser controller" {
+  mass 10 g
+  color "#1f2a33"
+  bought
+  designation "ESP32-S3-DevKitC-1-N8 (Adafruit 5312)"
+  // rough: the maker's guide gives no size. Drawn at 28 x 70, so measure yours.
+  sketch plan on xy { board = rect(28 mm, 70 mm, corner: 1 mm) }
+  board = extrude(plan, 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

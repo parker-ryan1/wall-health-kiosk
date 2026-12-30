@@ -1,0 +1,27 @@
+partdown 3
+part "Right side" {
+  use back = part("back.part")
+  material "Birch plywood" (density: 640 kg/m3, modulus: 6 GPa, yield: 14 MPa, ultimate: 30 MPa)
+  color "#ecebe6"
+  made by saw then drill then coat
+  or made by cnc_router
+  // A fan blows the computer's warm air out near the top. The medicine's space has its own vents below the divider.
+  sketch plan on yz(back.width / 2) {
+    board = rect(108 mm + back.thick, 551.4 mm + 2 * back.thick, center: [-126 mm + (108 mm + back.thick) / 2, 283.7 mm])
+    vents = repeat(circle(d: 5 mm), at: grid(center: [-72 mm, 330 mm], count: [10, 2], step: [9 mm, 9 mm]))
+    computer_air = repeat(circle(d: 5 mm), at: grid(center: [-42 mm, 384 mm], count: [4, 5], step: [9 mm, 9 mm]))
+    fan_air = repeat(circle(d: 5 mm), at: grid(center: [-84 mm, 520 mm], count: [4, 4], step: [9 mm, 9 mm]))
+    fan_screws = repeat(circle(d: 3.4 mm), at: grid(center: [-84 mm, 520 mm], count: [2, 2], step: [32 mm, 32 mm]))
+    buttons = repeat(circle(d: 16.3 mm), at: [[-90 mm, 395 mm], [-90 mm, 435 mm]])
+    outline = board - vents - computer_air - fan_air - fan_screws - buttons
+  }
+  board = extrude(plan, back.thick)
+  // A 28 mm pocket behind each button leaves 4 mm for its nut to grip.
+  sketch pocket_plan on yz(back.width / 2 + back.thick - 4 mm) { pockets = repeat(circle(d: 28 mm), at: [[-90 mm, 395 mm], [-90 mm, 435 mm]]) }
+  pockets = cut(pocket_plan, depth: back.thick - 4 mm)
+  frame confirm_place = place(origin: [back.width / 2 + back.thick, -90 mm, 395 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame camera_place = place(origin: [back.width / 2 + back.thick, -90 mm, 435 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame caddy_place = place(origin: [back.width / 2 + back.thick - 126.7 mm, back.thick - 18 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame fan_place = place(origin: [back.width / 2, -84 mm, 520 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

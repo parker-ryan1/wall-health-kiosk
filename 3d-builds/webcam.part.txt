@@ -1,0 +1,17 @@
+partdown 3
+part "Webcam" {
+  mass 75 g
+  color "#23282b"
+  bought
+  designation "Logitech C270"
+  // 72.9 x 31.9 x 66.6 with its clip is from the maker's page.
+  // rough: the outline, the lens's place and the mass are stand-ins.
+  sketch plan on xz(118 mm) { body = rect(72.9 mm, 31.9 mm, center: [0, 530 mm], corner: 12 mm) }
+  body = extrude(plan, 24.5 mm)
+  sketch clip_plan on xz(76.5 mm) { clip = rect(30 mm, 26 mm, center: [0, 528 mm], corner: 3 mm) }
+  clip = extrude(clip_plan, 41.6 mm)
+  sketch lens_plan on body.front { lens = circle(d: 12 mm, center: [0, 530 mm]) }
+  lens = cut(lens_plan, depth: 0.4 mm)
+  color lens.floor "#4c6fa8"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

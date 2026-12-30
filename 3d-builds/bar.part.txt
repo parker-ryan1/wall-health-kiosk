@@ -1,0 +1,13 @@
+partdown 3
+part "Monitor clamp bar" {
+  use monitor = part("monitor.part")
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#c9d3cd"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // Presses the monitor into the door through foam strips.
+  sketch plan on xz(126.5 mm) { bar = rect(monitor.w + 23 mm, 22 mm, corner: 3 mm) }
+  bar = extrude(plan, 4 mm)
+  screws = hole(bar.back, at: [[-monitor.w / 2 - 7 mm, 0], [monitor.w / 2 + 7 mm, 0]], d: 3.4 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

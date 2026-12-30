@@ -1,0 +1,255 @@
+{
+ "title": "Try it",
+ "about": "Drop a dose, then turn the hatch to get it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "hallway",
+  "wall": 0
+ },
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "1205 mm"
+  ],
+  "loose": [
+   "next_tubes[0]"
+  ],
+  "hollow": [
+   "tray",
+   "chute",
+   "hatch",
+   "lanes[0]",
+   "wheels[0]"
+  ],
+  "standIns": {
+   "back": [],
+   "side_left": [],
+   "side_right": [],
+   "top": [],
+   "bottom": [],
+   "door_low": [],
+   "door_top": [],
+   "splice_left": [],
+   "splice_right": [],
+   "monitor": [],
+   "bar_low": [],
+   "bar_high": [],
+   "hinges": [],
+   "strike": [],
+   "lock": [],
+   "webcam": [],
+   "eye_trim": [],
+   "cubby": [],
+   "cubby_top": [],
+   "cubby_side": [],
+   "cuff": [],
+   "arm_cuff": [],
+   "thermometer": [],
+   "caddy": [],
+   "board_plate": [],
+   "computer": [],
+   "clip_low_right": [],
+   "clip_low_left": [],
+   "clip_top_right": [],
+   "clip_top_left": [],
+   "beams_left": [],
+   "beams_right": [],
+   "cover": [],
+   "divider": [],
+   "fan": [],
+   "clock_box": [],
+   "clock": [],
+   "cable_plate": []
+  }
+ },
+ "joints": {
+  "door_swing": {
+   "friction": "0.5 N·m"
+  },
+  "flap_swing": {
+   "friction": "0.25 N·m"
+  },
+  "wheel_1": {
+   "sound": "motor"
+  },
+  "wheel_2": {
+   "sound": "motor"
+  },
+  "hatch_turn": {
+   "friction": "0.02 N·m"
+  }
+ },
+ "camera": {
+  "from": [
+   "-22 deg",
+   "7 deg"
+  ],
+  "at": [
+   "design",
+   0,
+   "-80 mm",
+   "285 mm"
+  ],
+  "span": "1150 mm"
+ },
+ "scenes": [
+  {
+   "title": "Get a dose",
+   "duration": "9.5 s",
+   "expect": [
+    "next_tubes[0] on tray"
+   ],
+   "inputs": [
+    "dose_tube.d = 34 mm",
+    "wheel.wheel_d = 45 mm",
+    "hatch.wheel_d = 54 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "hatch_front",
+     "opacity": 0.08,
+     "button": "Drop one dose"
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "monitor",
+     "opacity": 0.08
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "door_low",
+     "opacity": 0.08
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "door_top",
+     "opacity": 0.08
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "cover",
+     "opacity": 0.08
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "bar_low",
+     "opacity": 0.08
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "bar_high",
+     "opacity": 0.08
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "webcam",
+     "opacity": 0.08
+    },
+    {
+     "t": "0.3 s",
+     "for": "1 s",
+     "camera": {
+      "from": [
+       "-14 deg",
+       "8 deg"
+      ],
+      "at": [
+       "design",
+       0,
+       "-80 mm",
+       "170 mm"
+      ],
+      "span": "640 mm"
+     }
+    },
+    {
+     "t": "1.6 s",
+     "for": "2 s",
+     "drive": "wheel_1",
+     "to": "180 deg",
+     "most": "0.15 N·m"
+    },
+    {
+     "t": "4.6 s",
+     "for": "1 s",
+     "drive": "flap_swing",
+     "to": "85 deg",
+     "most": "2 N·m"
+    },
+    {
+     "t": "6 s",
+     "for": "1.8 s",
+     "drive": "hatch_turn",
+     "to": "180 deg",
+     "most": "0.3 N·m"
+    }
+   ]
+  },
+  {
+   "title": "Open the panel",
+   "duration": "4 s",
+   "expect": [],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "1.4 s",
+     "drive": "flap_swing",
+     "to": "85 deg",
+     "most": "2 N·m",
+     "button": "Open the panel"
+    }
+   ]
+  },
+  {
+   "title": "Refill it",
+   "duration": "5 s",
+   "expect": [],
+   "inputs": [],
+   "camera": {
+    "from": [
+     "25 deg",
+     "8 deg"
+    ],
+    "at": [
+     "design",
+     0,
+     "-150 mm",
+     "285 mm"
+    ],
+    "span": "1400 mm"
+   },
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "0.6 s",
+     "drive": "key_turn",
+     "to": "-90 deg",
+     "most": "1 N·m",
+     "button": "Unlock and open"
+    },
+    {
+     "t": "1.1 s",
+     "for": "2.4 s",
+     "drive": "door_swing",
+     "to": "-100 deg",
+     "most": "8 N·m"
+    }
+   ]
+  }
+ ]
+}

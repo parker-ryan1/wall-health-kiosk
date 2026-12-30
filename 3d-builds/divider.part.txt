@@ -1,0 +1,12 @@
+partdown 3
+part "Heat divider" {
+  use back = part("back.part")
+  material "Birch plywood" (density: 640 kg/m3, modulus: 6 GPa, yield: 14 MPa, ultimate: 30 MPa)
+  color "#ecebe6"
+  made by saw then drill then coat
+  or made by cnc_router
+  // Keeps the computer's warm air out of the medicine's space below.
+  sketch plan on xy(350 mm) { board = rect(back.width - 0.6 mm, 107 mm, center: [0, -71.8 mm]) - circle(d: 20 mm, center: [-105 mm, -40 mm]) }
+  board = extrude(plan, back.thick)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Top" {
+  use back = part("back.part")
+  material "Birch plywood" (density: 640 kg/m3, modulus: 6 GPa, yield: 14 MPa, ultimate: 30 MPa)
+  color "#ecebe6"
+  made by saw then drill then coat
+  or made by cnc_router
+  // No openings here, so a spill can't run in.
+  sketch plan on xy(559.4 mm) {
+    board = rect(back.width, 108 mm + back.thick, center: [0, -126 mm + (108 mm + back.thick) / 2])
+
+  }
+  board = extrude(plan, back.thick)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,1 @@
+{"views": [{"name": "Exploded", "look": "home", "explode": 0.6}, {"name": "Pickup hatch cut", "look": "right", "section": {"axis": "x", "at": 0.24}}, {"name": "Hatch and lanes", "look": "front", "section": {"axis": "y", "at": 0.45}}]}

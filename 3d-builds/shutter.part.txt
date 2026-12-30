@@ -1,0 +1,14 @@
+partdown 3
+part "Camera shutter" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#2fb3a6"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // Solid plate. At the left the lens is clear, and at the right it is covered.
+  sketch plan on xz(146.2 mm) { plate = rect(18.4 mm, 20 mm, center: [-18 mm, 530 mm], corner: 1 mm) }
+  plate = extrude(plan, 2 mm)
+  // Thumb tab, which also shows which way it stands.
+  sketch tab_plan on xz(148.2 mm) { tab = slot(from: [-18.5 mm, 530 mm], to: [-17.5 mm, 530 mm], width: 5 mm) }
+  tab = extrude(tab_plan, 5.5 mm)
+  frame slide = place(origin: [0, 0, 530 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,45 @@
+partdown 3
+part "Pill lane" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#dfe5e1"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  param tube_d = 34 mm in 33..38 mm "Dose tube diameter"
+  param tall = 160 mm "Height"
+  param wide = 51.2 mm "Width"
+  let bore_z = 28.5 mm
+  // Local axes: x is the lane's middle, y is from the wall, z is from the lane's foot.
+  // Wide only round the wheel and at the cover's screws, to save resin.
+  sketch plan on xz(40 mm) { outline = rect(wide, 56 mm, center: [0, 28 mm], corner: 1 mm) + rect(tube_d + 6.2 mm, tall, center: [0, tall / 2]) + rect(wide, 10 mm, center: [0, tall - 5 mm], corner: 1 mm) }
+  body = extrude(plan, 69 mm)
+  // The wheel turns in this bore. The lane above and the exit below are never open to each other.
+  sketch bore_plan on body.front {
+    bore = circle(d: 47 mm, center: [0, bore_z])
+    lane = rect(tube_d + 2 mm, tall - bore_z, center: [0, (tall + bore_z) / 2])
+    exit = rect(tube_d + 3 mm, bore_z, center: [0, bore_z / 2])
+  }
+  bore = cut(bore_plan, depth: 66 mm)
+  // Long bosses reach the plywood, and leave room for the servo behind.
+  sketch boss_plan on body.back { bosses = repeat(circle(d: 12 mm), at: [[0, 102 mm], [0, 152 mm]]) }
+  bosses = extrude(boss_plan, 27.5 mm)
+  frame inner_wall = place(origin: [0, -43 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  mount_screws = hole(inner_wall, at: [[0, 102 mm], [0, 152 mm]], d: 4.5 mm)
+  shaft_hole = hole(body.back, at: [0, bore_z], d: 22 mm)
+  // A magnet sensor sits here and sees the wheel itself come home, apart from the servo's own reading.
+  home_sensor = hole(body.back, at: [0, bore_z - 17 mm], d: 5 mm)
+  // Behind the cover's screws, the corners are cut away to save resin. So are narrow slots behind the waiting tubes, too narrow for a tube or a hand.
+  sketch corner_plan on body.back { corners = polygon([[-27 mm, -1 mm], [-21 mm, -1 mm], [-21 mm, 12 mm], [-27 mm, 18 mm]]) + polygon([[27 mm, -1 mm], [21 mm, -1 mm], [21 mm, 12 mm], [27 mm, 18 mm]]) + polygon([[-27 mm, 57 mm], [-20.5 mm, 57 mm], [-20.5 mm, 46 mm], [-27 mm, 40 mm]]) + polygon([[27 mm, 57 mm], [20.5 mm, 57 mm], [20.5 mm, 46 mm], [27 mm, 40 mm]]) + repeat(rect(6.5 mm, 12 mm), at: [[-23.7 mm, tall - 5 mm], [23.7 mm, tall - 5 mm]]) }
+  corners = cut(corner_plan, depth: 55 mm)
+  sketch slot_plan on body.back { slots = repeat(rect(7 mm, 36 mm, corner: 2 mm), at: [[-11 mm, 75 mm], [0, 75 mm], [11 mm, 75 mm], [-11 mm, 128 mm], [0, 128 mm], [11 mm, 128 mm]]) }
+  slots = cut(slot_plan, depth: 4 mm)
+  // The front cover screws on here.
+  cover_nuts = hole(body.front, at: [[-21.8 mm, tall - 5 mm], [21.8 mm, tall - 5 mm], [-21.8 mm, 8 mm], [21.8 mm, 8 mm]], thread: "M3", depth: 10 mm)
+  // Two cheeks hold the servo from turning. A cable tie goes round it.
+  // rough: the servo's shaft position in its body is not on the maker's sheet, so measure it first.
+  sketch cheek_plan on body.back { cheeks = repeat(rect(3 mm, 25 mm), at: [[-7.8 mm, 34 mm], [7.8 mm, 34 mm]]) }
+  cheeks = extrude(cheek_plan, 22 mm)
+  frame seat = place(origin: [0, -12.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  // Three tubes wait above the one in the wheel.
+  frame waiting = place(body.back, at: row(from: [0, bore_z + 39.7 mm], to: [0, bore_z + 39.7 mm + 2 * (tube_d + 0.05 mm)], count: 3))
+  frame shaft = place(origin: [0, -43.4 mm, bore_z], z: [0, -1, 0], x: [1, 0, 0])
+}

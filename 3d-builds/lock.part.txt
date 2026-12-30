@@ -1,0 +1,17 @@
+partdown 3
+part "Key lock" {
+  mass 60 g
+  color "#c9cdd0"
+  bought
+  designation "19 mm keyed cam lock, 30 mm body"
+  sketch head_plan on xy { head = circle(d: 24 mm) }
+  head = extrude(head_plan, 3 mm)
+  sketch key_plan on head.top { key = rect(2 mm, 9 mm) }
+  key = cut(key_plan, depth: 2 mm)
+  sketch body_plan on xy { body = circle(d: 18.8 mm) }
+  body = extrude(body_plan, 30 mm, down: true)
+  // The tongue turns behind the cabinet's rim.
+  sketch tongue_plan on body.end { tongue = slot(from: [0, 0], to: [17 mm, 0], width: 14 mm) }
+  tongue = extrude(tongue_plan, 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

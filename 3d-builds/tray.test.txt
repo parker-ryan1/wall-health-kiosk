@@ -1,0 +1,50 @@
+{
+ "title": "Pulling on the tray",
+ "format": "5.160",
+ "target": 2,
+ "body": "tray",
+ "inputs": [],
+ "partMaterial": "ABS-like resin",
+ "madeFor": {
+  "loads": "source=d1xxngag2166136261;axis=z;parts=0k7kk,2,1 1t0rn,1,0 20aox,1,0 2bns9,1,0 2so3c,1,0 31nq7,4,0 31pja,8,0 3iv3f,1,0 40t0x,1,0 4h9r5,2,0 4oqnp,1,0 66mmr,1,0 68hwa,8,0 87kg4,1,0 8ddmh,1,0 9zuns,2,0 aitkd,1,0 aiw8g,1,1 b1c46,1,0 c7i89,1,0 cvlg0,1,0 ddkj2,2,0 dm4tu,1,0 ew7kc,1,1 fhec9,6,0 fshc5,1,1 gp3ep,1,0 hsgvf,1,0 imuje,1,0 j7fgz,1,0 jipy9,1,1 mqyj3,2,0 oh5if,1,0 ol8sp,1,0 p1ejs,1,0 pdnpq,1,0 pkoaj,1,0 td6vj,1,0 w3ryk,1,0 w67ba,1,0 x2s92,1,0 x6cjd,2,0 yk7b0,2,0 z1rmq,4,0 zgv6h,1,0 zpyu8,1,0;0k7kk:contact=-119.5,-19.5,-119.5,-19.5 -138,-18,-138,-121.5 12.2,63.6,12.2,63.6;aiw8g:contact=-119.5,-19.5,-119.5,-19.5 -138,-18,-138,-117 12.2,63.6,59,63.6;ew7kc:contact=-119.5,-19.5,-76.5,-22.5 -138,-18,-138,-48 12.2,63.6,62,63.6;fshc5:contact=-119.5,-19.5,-119.5,-19.5 -138,-18,-119,-18 12.2,63.6,59,63.6;jipy9:contact=-119.5,-19.5,-119.5,-19.5 -138,-18,-18,-18 12.2,63.6,12.2,63.6;jipy9:material=Birch plywood;0k7kk:layout=168000,144.2,-4.5,-133.5,299.3,100,120,51.4;#=xjm458",
+  "touches": "0=0;1=0;2=0;3=1;3:0k7kk=1",
+  "strength": "formed=",
+  "answer": "source=d1xxngag2166136261;axis=z;solid=2164982537;strength=2452436675;up=[0,0,1];asked=1332279589;seconds=24"
+ },
+ "partBox": [
+  [-119.5,-138,12.2],
+  [-19.5,-18,63.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "screws hole [0,1,0] from [-107.6,-49.3,45.9] to [-103.4,-18,50.1] 0t7z-bqqz-314-f7we-kexh-@p8lg"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "screws hole [0,1,0] from [-35.6,-49.3,41.9] to [-31.4,-18,46.1] 0t7z-yz2g-314-f7we-q9d7-@qtuz"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "screws hole [0,1,0] from [-71.6,-49.3,25.9] to [-67.4,-18,30.1] 0t7z-rmna-314-kexh-q9d7-@pldu"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "A child's tug",
+   "faces": [
+    "lip flat [0,1,0] from [-117.3,-134.45,15.25] to [-21.7,-134.45,20.75] 0t7z-lpm3-100-@z785"
+   ],
+   "force": [0,"-100 N",0]
+  }
+ ]
+}

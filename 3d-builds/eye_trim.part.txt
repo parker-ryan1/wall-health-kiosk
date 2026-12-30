@@ -1,0 +1,20 @@
+partdown 3
+part "Shutter track" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#1b1f23"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // A smooth pill with a slot through it, in which the camera shutter slides.
+  sketch plan on xz(146 mm) { pill = slot(from: [-21 mm, 530 mm], to: [21 mm, 530 mm], width: 28 mm) }
+  pill = extrude(plan, 6 mm)
+  soft = fillet(edges(pill.front, pill.sides), 2 mm)
+  // The shutter's channel (x is reversed on a back face), open at the back against the white face.
+  sketch channel_plan on pill.back { channel = rect(36.8 mm, 20.6 mm, center: [9 mm, 530 mm], corner: 1 mm) }
+  channel = cut(channel_plan, depth: 2.6 mm)
+  // One window over the lens, and a groove for the shutter's thumb tab beside it.
+  lens = hole(pill.front, at: [0, 530 mm], d: 14 mm)
+  sketch thumb_plan on pill.front { thumb = slot(from: [-18.7 mm, 530 mm], to: [0.7 mm, 530 mm], width: 6 mm) }
+  thumb = cut(thumb_plan)
+  frame slide = place(origin: [0, 0, 530 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

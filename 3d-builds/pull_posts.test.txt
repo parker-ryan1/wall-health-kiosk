@@ -1,0 +1,74 @@
+{
+ "title": "Pulling the hatch, on the chute's posts",
+ "format": "5.160",
+ "target": 2,
+ "body": "chute",
+ "inputs": [
+  "chute.hatch_x"
+ ],
+ "partMaterial": "ABS-like resin",
+ "madeFor": {
+  "loads": "source=d1xxngag2166136261;axis=z;parts=0k7kk,2,0 1t0rn,1,0 20aox,1,0 2bns9,1,0 2so3c,1,0 31nq7,4,0 31pja,8,0 3iv3f,1,0 40t0x,1,0 4h9r5,2,0 4oqnp,1,0 66mmr,1,0 68hwa,8,0 87kg4,1,0 8ddmh,1,1 9zuns,2,0 aitkd,1,0 aiw8g,1,1 b1c46,1,0 c7i89,1,0 cvlg0,1,1 ddkj2,2,2 dm4tu,1,0 ew7kc,1,1 fhec9,6,5 gp3ep,1,0 hsgvf,1,1 imuje,1,0 j7fgz,1,0 jipy9,1,1 mqyj3,2,0 oh5if,1,0 ol8sp,1,0 p1ejs,1,0 pdnpq,1,0 pkoaj,1,0 rvfg0,1,1 td6vj,1,0 w3ryk,1,0 w67ba,1,0 x2s92,1,0 x6cjd,2,0 yk7b0,2,0 z1rmq,4,0 zgv6h,1,0 zpyu8,1,0;8ddmh:contact=-119.5,103.4,-18.2,-5.5 -119,-18,-119,-18.4 59,183,59,93;aiw8g:contact=-119.5,103.4,-119.5,-19.5 -119,-18,-119,-117 59,183,59,122;cvlg0:contact=-119.5,103.4,-5,103.4 -119,-18,-119,-35.5 59,183,59,89.6;ddkj2:contact=-119.5,103.4,0.2,51.8,51.4,103 -119,-18,-114.5,-114.5,-18,-18 59,183,183,183,183,183;ew7kc:contact=-119.5,103.4,-76.5,-22.5 -119,-18,-119,-48 59,183,62,116;fhec9:contact=-119.5,103.4,-119.5,-119.5,-59.5,103.4,103.4,-117,-117,-39.5,103.4,103.4 -119,-18,-108,-108,-75,-75,-45.5,-88,-88,-55,-55,-37.5 59,183,102,145,145,145,145,112,155,155,155,155;hsgvf:contact=-119.5,103.4,-18.2,103.4 -119,-18,-119,-18.4 59,183,93,105.7;jipy9:contact=-119.5,103.4,-119.5,103.4 -119,-18,-18,-18 59,183,59,183;rvfg0:contact=-119.5,103.4,-119.5,-19.5 -119,-18,-119,-18 59,183,59,63.6;jipy9:material=Birch plywood;chute.hatch_x @ chute.hatch_x:mm1:-49.5 @ chute.hatch_x=-49.5;ew7kc:layout=4910,0,-49.5,-93.4,89,222.9,101,124;#=8su82e",
+  "touches": "0=0;1=0;2=0;3=0;4=0;5=1;5:ew7kc=1;6=1;6:ew7kc=1",
+  "strength": "formed=",
+  "answer": "source=d1xxngag2166136261;axis=z;solid=2609069590;strength=464064084;up=[0,0,1];asked=2965465419;seconds=45",
+  "edges": "a34ljb=x -64.7~-64.7 -76.75~-74.25 near max:-74.25 max:-74.25,y -116~-116 -116~-104 near min:-116 min:-116,z 68~68 69.75~72.25 near min:69.75 min:69.75;ube4bx=x -34.3~-34.3 -24.75~-22.25 near min:-24.75 min:-24.75,y -116~-116 -116~-104 near min:-116 min:-116,z 68~68 69.75~72.25 near min:69.75 min:69.75"
+ },
+ "partBox": [
+  [-119.5,-119,59],
+  [103.4,-18,183]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "screws hole [0,1,0] from [-90.1,-51.4,145.9] to [-85.9,-18,150.1] 0t7z-kx01-313-2t2y-ed64-@iyew"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "screws hole [0,1,0] from [-8.1,-51.4,145.9] to [-3.9,-18,150.1] 0t7z-rmna-313-zu5z-ed64-@zqgv"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "screws hole [0,1,0] from [85.9,-51.4,145.9] to [90.1,-18,150.1] 0t7z-e7qj-313-2t2y-zu5z-@pkbi"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "anchor_screws hole [0,-1,0] from [-64.1,-45.4,72.9] to [-59.9,-18,77.1] 0t7z-m3x4-314-et6t-@rnk8"
+   ]
+  },
+  {
+   "name": "Screw 5",
+   "faces": [
+    "anchor_screws hole [0,-1,0] from [-39.1,-45.4,72.9] to [-34.9,-18,77.1] 0t7z-s0yb-314-ijs7-@li7z"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lower post 1",
+   "faces": [
+    "post_holes hole [0,1,0] from [-76.75,-116,69.75] to [-74.25,-104,72.25] 0t7z-r8c9-314-fnss-md6d-@o5b9"
+   ],
+   "through": ["-64.7 mm","-116 mm","68 mm"],
+   "force": [0,"-55 N",0]
+  },
+  {
+   "name": "Lower post 2",
+   "faces": [
+    "post_holes hole [0,1,0] from [-24.75,-116,69.75] to [-22.25,-104,72.25] 0t7z-xpmj-314-0fzg-eyp0-@j166"
+   ],
+   "through": ["-34.3 mm","-116 mm","68 mm"],
+   "force": [0,"-55 N",0]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "title": "Back board, 90 lb pull",
+ "format": "5.160",
+ "target": 2,
+ "body": "back",
+ "inputs": [
+  "back.stud_x",
+  "back.width",
+  "back.thick",
+  "computer.mass + monitor.mass"
+ ],
+ "partMaterial": "Birch plywood",
+ "madeFor": {
+  "loads": "source=d1xxngag2166136261;axis=z;parts=0k7kk,2,0 1t0rn,1,0 20aox,1,0 2bns9,1,0 2so3c,1,0 31nq7,4,0 31pja,8,0 3iv3f,1,0 40t0x,1,0 4h9r5,2,2 4oqnp,1,0 66mmr,1,0 68hwa,8,0 87kg4,1,0 8ddmh,1,1 9zuns,2,0 aitkd,1,1 aiw8g,1,0 b1c46,1,1 c7i89,1,1 cvlg0,1,0 ddkj2,2,2 dm4tu,1,0 ew7kc,1,0 fhec9,6,0 fshc5,1,1 gp3ep,1,0 hsgvf,1,1 imuje,1,0 j7fgz,1,1 mqyj3,2,0 oh5if,1,0 ol8sp,1,1 p1ejs,1,0 pdnpq,1,0 pkoaj,1,0 rvfg0,1,1 td6vj,1,1 w3ryk,1,0 w67ba,1,0 x2s92,1,0 x6cjd,2,0 yk7b0,2,0 z1rmq,4,4 zgv6h,1,0 zpyu8,1,0;4h9r5:contact=-128.5,128.5,19.8,71.4,31.8,83.4 -18,-5.3,-18,-18,-18,-18 8,559.4,206.5,206.5,229.7,229.7;8ddmh:contact=-128.5,128.5,-18.2,-5.5 -18,-5.3,-18,-18 8,559.4,8,93;aitkd:contact=-128.5,128.5,-128.2,128.2 -18,-5.3,-18,-18 8,559.4,350,362.7;b1c46:contact=-128.5,128.5,128.5,128.5 -18,-5.3,-18,-5.3 8,559.4,8,559.4;c7i89:contact=-128.5,128.5,-128.5,-128.5 -18,-5.3,-18,-5.3 8,559.4,8,559.4;ddkj2:contact=-128.5,128.5,0.2,51.8,51.4,103 -18,-5.3,-18,-18,-18,-18 8,559.4,184,184,344,344;fshc5:contact=-128.5,128.5,-119.5,103.4 -18,-5.3,-18,-18 8,559.4,59,183;hsgvf:contact=-128.5,128.5,-18.2,128.3 -18,-5.3,-18,-18 8,559.4,93,105.7;j7fgz:contact=-128.5,128.5,-128,-113 -18,-5.3,-18,-18 8,559.4,380,480;ol8sp:contact=-128.5,128.5,-128.5,128.5 -18,-5.3,-18,-5.3 8,559.4,8,8;rvfg0:contact=-128.5,128.5,-119.5,-19.5 -18,-5.3,-18,-18 8,559.4,12.2,63.6;td6vj:contact=-128.5,128.5,-128.5,128.5 -18,-5.3,-18,-5.3 8,559.4,559.4,559.4;z1rmq:contact=-128.5,128.5,-110,-110,61.3,83.3,-83.3,-61.3,110,110 -18,-5.3,-18,-18,-18,-18,-18,-18,-18,-18 8,559.4,369,369,523,523,403,403,557,557;back.stud_x @ back.stud_x:mm1:0 @ back.stud_x=0;back.width @ back.width:mm1:257 @ back.width=257;back.thick @ back.thick:mm1:12.7 @ back.thick=12.7;computer.mass + monitor.mass @ computer.mass:g1:1200 monitor.mass:g1:800 @ computer.mass+monitor.mass=2000;c7i89:layout=69600,0,-134.8,-65.7,283.7,257,12.7,551.4;b1c46:layout=69600,0,134.8,-65.7,283.7,257,12.7,551.4;87kg4:layout=78800,0,0,-138,315,257,12.7,551.4;1t0rn:layout=33900,0,0,-39.8,465,257,12.7,551.4;making=bxlo5g;weighed=o01utj,qhhciq u7quhw,qhhciq;#=1wcfjzs",
+  "touches": "0=0;1=0;2=0;3=1;3:c7i89=0.5;3:b1c46=0.5",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=529332995;yield=14",
+  "answer": "source=d1xxngag2166136261;axis=z;solid=3027923313;strength=4285614127;up=[0,0,1];asked=3997576461;seconds=9",
+  "edges": "8i972h=x 128~128 -128.5~128.5 near max:128.5 max0:10,y -146~-146 -18~-5.3 near min:-18 min:-18,z 560~560 8~559.4 near max:559.4 max:559.4|lags hole [0,-1,0] from [-10,-18,510] to [10,-15,530] 0t7z-ft6g-47-kg9s-ibfc-@vibt"
+ },
+ "partBox": [
+  [-128.5,-18,8],
+  [128.5,-5.3,559.4]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Lag 1",
+   "faces": [
+    "lags hole [0,-1,0] from [-3.5,-15,56.5] to [3.5,-5.3,63.5] 0t7z-rn25-314-ctim-ibfc-@xbao"
+   ]
+  },
+  {
+   "name": "Lag 2",
+   "faces": [
+    "lags hole [0,-1,0] from [-3.5,-15,286.5] to [3.5,-5.3,293.5] 0t7z-hbu7-314-ibfc-kg9s-@koef"
+   ]
+  },
+  {
+   "name": "Lag 3",
+   "faces": [
+    "lags hole [0,-1,0] from [-3.5,-15,516.5] to [3.5,-5.3,523.5] 0t7z-izjl-314-kg9s-ibfc-@4le6"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Weight and pull",
+   "faces": [
+    "board flat [-1,0,0] from [-128.5,-18,8] to [-128.5,-5.3,559.4] 0t7z-lpm3-100-@zjmc",
+    "board flat [1,0,0] from [128.5,-18,8] to [128.5,-5.3,559.4] 0t7z-lpm3-100-@uqsl"
+   ],
+   "through": ["128 mm","-146 mm","560 mm"],
+   "force": [0,0,"-488.599795 N"]
+  }
+ ]
+}

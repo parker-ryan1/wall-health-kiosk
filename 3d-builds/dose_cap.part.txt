@@ -1,0 +1,20 @@
+partdown 3
+part "Dose tube cap" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#4f7f86"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  or made by injection_mold, material "PP" (density: 905 kg/m3)
+  param d = 34 mm in 33..38 mm "Diameter"
+  param play = 0.15 mm "Gap round the plug"
+  sketch plan on xy { disc = circle(d: d) }
+  cap = extrude(plan, 10 mm)
+  sketch plug_plan on cap.bottom { plug = circle(d: d - 3.2 mm - 2 * play) }
+  plug = extrude(plug_plan, 6 mm)
+  // A thumb recess, and somewhere for the medicine's label.
+  sketch label_plan on cap.top { label = circle(d: d - 5 mm) }
+  label = cut(label_plan, depth: 0.6 mm)
+  hollow = hole(plug.end, at: [0, 0], d: d - 8 mm, depth: 13 mm)
+  soft = fillet(edges(cap.top, cap.sides), 0.8 mm)
+  frame rim = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

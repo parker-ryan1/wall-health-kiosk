@@ -1,0 +1,12 @@
+partdown 3
+part "Oral thermometer in its case" {
+  mass 30 g
+  color "#e9ecee"
+  bought
+  designation "Basic digital oral stick thermometer, with a storage case"
+  // rough: the case is a guess at 27 x 20 x 150, for a stick of about 127 x 20 x 12. Measure yours. The mass is a guess too.
+  sketch plan on xy(117.6 mm) { body = rect(27 mm, 20 mm, center: [151.2 mm, -101.1 mm], corner: 6 mm) }
+  body = extrude(plan, 150 mm)
+  soft = fillet(edges(body.top, body.sides), 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

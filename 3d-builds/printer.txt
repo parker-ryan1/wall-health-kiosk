@@ -1,0 +1,1 @@
+{"name": "Phrozen Sonic Mega 8K V2", "bed": ["330 mm", "185 mm", "400 mm"]}

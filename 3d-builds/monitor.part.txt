@@ -1,0 +1,18 @@
+partdown 3
+part "Touch monitor" {
+  mass 800 g
+  color "#101316"
+  bought
+  designation "15.6 inch 1080p portable touch monitor, HDMI and USB-C, with speakers"
+  // rough: brands differ, from about 355 x 221 x 9 to 365 x 230 x 13. Measure yours, set these three, then print the door.
+  param w = 222 mm in 215..230 mm "Width, standing up"
+  param h = 355 mm in 350..365 mm "Height, standing up"
+  param t = 10 mm in 6..13 mm "Thickness"
+  sketch plan on xz(143 mm) { body = rect(w, h, center: [0, 315 mm], corner: 6 mm) }
+  body = extrude(plan, t, down: true)
+  // The picture of a 15.6 inch 16:9 screen is 194 x 344.
+  sketch picture_plan on body.front { picture = rect(194 mm, 344 mm, center: [0, 315 mm]) }
+  picture = cut(picture_plan, depth: 0.1 mm)
+  color picture.floor "#1d5f66"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

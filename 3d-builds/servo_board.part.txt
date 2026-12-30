@@ -1,0 +1,11 @@
+partdown 3
+part "Servo driver board" {
+  mass 12 g
+  color "#1f3f6a"
+  bought
+  designation "Waveshare Bus Servo Adapter (A)"
+  // 42 x 33 is from the maker's page. rough: the height is a guess.
+  sketch plan on xy { board = rect(42 mm, 33 mm, corner: 1 mm) }
+  board = extrude(plan, 13 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

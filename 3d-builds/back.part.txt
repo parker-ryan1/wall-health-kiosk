@@ -1,0 +1,25 @@
+partdown 3
+part "Plywood back" {
+  material "Birch plywood" (density: 640 kg/m3, modulus: 6 GPa, yield: 14 MPa, ultimate: 30 MPa)
+  color "#ecebe6"
+  made by saw then drill then coat
+  or made by cnc_router
+  param width = 257 mm "Width"
+  param height = 551.4 mm "Height"
+  param thick = 12.7 mm "Plywood thickness"
+  param stud_x = 0 mm "Stud's place from the middle"
+  // Everything heavy screws to this board, and the board screws to a wall stud.
+  sketch plan on xz(18 mm) { outline = rect(width, height, center: [0, 283.7 mm]) }
+  board = extrude(plan, thick, down: true)
+  // Three 1/4 inch lag screws in one stud, sunk a little so nothing rubs on them.
+  lags = hole(board.front, at: [[stud_x, 60 mm], [stud_x, 290 mm], [stud_x, 520 mm]], d: 7 mm, counterbore_d: 20 mm, counterbore_depth: 3 mm)
+  // Two smaller screws in drywall anchors only stop it from twisting.
+  steady = hole(board.front, at: [[-116 mm, 300 mm], [116 mm, 300 mm]], d: 5 mm, countersink_d: 10 mm)
+  // Marks for all four pill lanes. Two are fitted now.
+  lane_marks = hole(board.front, at: grid(center: [0, 311 mm], count: [4, 2], step: [51.6 mm, 50 mm]), d: 2.5 mm, depth: 10 mm)
+  frame lane_feet = place(board.front, at: [[25.8 mm, 184 mm], [77.4 mm, 184 mm]])
+  // The board's own back lies on the wall.
+  frame wall = place(origin: [0, thick - 18 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base_turned = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

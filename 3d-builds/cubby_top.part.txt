@@ -1,0 +1,12 @@
+partdown 3
+part "Cubby top" {
+  use back = part("back.part")
+  material "Birch plywood" (density: 640 kg/m3, modulus: 6 GPa, yield: 14 MPa, ultimate: 30 MPa)
+  color "#ecebe6"
+  made by saw then drill then coat
+  or made by cnc_router
+  // Roof over the blood pressure monitor. Glued to the upright, and screwed through the cabinet's right side.
+  sketch plan on xy(93 mm) { board = rect(back.width / 2 + 18 mm, 119.6 mm, center: [(back.width / 2 - 18.4 mm) / 2, -78.2 mm]) }
+  board = extrude(plan, back.thick)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

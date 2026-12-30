@@ -1,0 +1,16 @@
+partdown 3
+part "Computer clip" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#c9d3cd"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  param low: count = 1 in 0..1 "1 has a ledge that carries the computer"
+  // Screws to the plywood and holds one corner of the computer. Drawn for the lower right corner.
+  let z0 = [523 mm, 369 mm][low]
+  sketch plan on xy(z0) { clip = rect(18 mm, 4 mm, center: [101 mm, -20.1 mm]) + rect(3 mm, 43.6 mm, center: [93.8 mm, -39.9 mm]) + rect(12 mm, 3.4 mm, center: [89.3 mm, -60 mm]) }
+  clip = extrude(plan, 34 mm)
+  sketch ledge_plan on xy(z0) { ledge = rect([7 mm, 34 mm][low], 43.6 mm, center: [[96.8 mm, 78.3 mm][low], -39.9 mm]) }
+  ledge = extrude(ledge_plan, 3.6 mm)
+  screws = hole(clip.front.near([105 mm, -22.1 mm, z0 + 17 mm]), at: [[104 mm, z0 + 8 mm], [104 mm, z0 + 26 mm]], d: 4.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Battery clock" {
+  mass 3 g
+  color "#23282b"
+  bought
+  designation "Adafruit 5188 (DS3231), with a CR1220 cell"
+  // 25.4 x 17.8 x 7.8 is from the seller's page.
+  sketch plan on xy { board = rect(25.4 mm, 17.8 mm, corner: 1 mm) }
+  board = extrude(plan, 7.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

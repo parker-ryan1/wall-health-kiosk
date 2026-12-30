@@ -1,0 +1,19 @@
+partdown 3
+part "Electronics plate" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#c9d3cd"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // Stands along the left side, clear of the computer. The boards sit on foam tape.
+  sketch plan on xy(380 mm) { ell = rect(2.4 mm, 98 mm, center: [-126.8 mm, -67.1 mm]) + rect(15 mm, 3 mm, center: [-120.5 mm, -19.6 mm]) }
+  plate = extrude(plan, 100 mm)
+  // Openings between the boards save resin.
+  sketch light_plan on yz(-125 mm) { light = repeat(rect(12 mm, 80 mm, corner: 3 mm), at: [[-62.5 mm, 430 mm]]) }
+  light = cut(light_plan, depth: 4 mm)
+  screws = hole(plate.front.near([-118 mm, -21.1 mm, 430 mm]), at: [[-118 mm, 412 mm], [-118 mm, 456 mm]], d: 4.2 mm)
+  frame controller = place(plate.right.near([-125.6 mm, -60 mm, 430 mm]), at: [-41 mm, 428 mm])
+  frame servo_board = place(plate.right.near([-125.6 mm, -60 mm, 430 mm]), at: [-84 mm, 404 mm])
+  frame power_switch = place(plate.right.near([-125.6 mm, -60 mm, 430 mm]), at: [-104 mm, 435 mm])
+  frame usb_board = place(plate.right.near([-125.6 mm, -60 mm, 430 mm]), at: [-90 mm, 462 mm])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,39 @@
+partdown 3
+part "Pocket wheel" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#d98b5f"
+  made by print(process: "SLA")
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine, material "Acetal" (density: 1410 kg/m3)
+
+  param tube_d = 34 mm in 33..38 mm "Dose tube diameter"
+  param wheel_d = 45 mm "Wheel diameter"
+  param long = 65 mm "Length"
+  let off = 5.8 mm
+
+  // z runs along the shaft, toward the front. +y is up when the wheel is at rest.
+  sketch plan on xy { disc = circle(d: wheel_d) }
+  drum = extrude(plan, long)
+  // Room for one tube only. Its top sits just below the rim, so it clears the bore by about 1 mm as it turns.
+  sketch pocket_plan on drum.top {
+    seat = circle(d: tube_d + 1.5 mm, center: [0, off])
+    way_out = rect(tube_d + 1.5 mm, 30 mm, center: [0, off + 15 mm])
+    pocket = seat + way_out
+  }
+  pocket = cut(pocket_plan, depth: 61.5 mm)
+  // Hollowed from the front, under the pocket, to save resin.
+  sketch light_plan on drum.top { light = (circle(d: wheel_d - 4.4 mm) - circle(d: tube_d + 5.9 mm, center: [0, off])) & rect(50 mm, 30 mm, center: [0, -16 mm]) }
+  light = cut(light_plan, depth: 61 mm)
+  // Hub reaches through the lane's back wall to the servo's horn.
+  sketch hub_plan on drum.bottom { hub = circle(d: 21 mm) }
+  hub = extrude(hub_plan, 3 mm)
+  horn_screw = hole(hub.end, at: [0, 0], d: 3.2 mm)
+  // rough: a seat and two side screws for the servo's own horn, so the wheel can't slip on it. Fit these to your horn.
+  sketch horn_plan on hub.end { horn = slot(from: [-6 mm, 0], to: [6 mm, 0], width: 6 mm) }
+  horn_seat = cut(horn_plan, depth: 1.8 mm)
+  horn_keys = hole(horn_seat.floor, at: [[-6 mm, 0], [6 mm, 0]], d: 1.6 mm, depth: 2.5 mm)
+  // A 4 mm magnet is glued in and sealed over with resin.
+  home_magnet = hole(drum.bottom, at: [0, 17 mm], d: 4.2 mm, depth: 2.2 mm)
+  frame seat = place(origin: [0, off - 0.6 mm, 3.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

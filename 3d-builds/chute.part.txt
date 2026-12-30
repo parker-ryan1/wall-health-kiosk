@@ -1,0 +1,82 @@
+partdown 3
+part "Chute" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#c9d3cd"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  param hatch_x = -49.5 mm "Hatch's place from the middle"
+  param hatch_z = 89 mm "Hatch's height"
+  param bore = 55 mm "Hatch bore"
+  param half_gap = 18 mm "Half the opening's width"
+  param lean = 13 deg in 10..18 deg "Ramp slope"
+  let slope = tan(lean)
+  let edge = hatch_z + sqrt(bore * bore / 4 - half_gap * half_gap)
+  let right_x = hatch_x + half_gap
+  let left_x = hatch_x - half_gap
+  let end_x = 103.4 mm
+  let start_x = -117 mm
+  let end_z = edge + (end_x - right_x) * slope
+  let start_z = edge + (left_x - start_x) * slope
+  let top = 183 mm
+  let neck = 156 mm
+  let funnel_x = 2 mm
+  // The hatch's housing. Its walls between the two openings are wider than the wheel's pocket, so no way through is ever open.
+  sketch ring_plan on xz(45.5 mm) { ring = circle(d: bore + 5 mm, center: [hatch_x, hatch_z]) - circle(d: bore, center: [hatch_x, hatch_z]) }
+  ring = extrude(ring_plan, 70.5 mm)
+  // Ceiling over the pill tray.
+  sketch ceiling_plan on xz(45.5 mm) { ceiling = rect(100 mm, 2 mm, center: [-69.5 mm, 65 mm]) + repeat(rect(2.4 mm, 6 mm), at: [[left_x - 1.2 mm, 67 mm], [right_x + 1.2 mm, 67 mm]]) - circle(d: bore, center: [hatch_x, hatch_z]) }
+  ceiling = extrude(ceiling_plan, 70.5 mm)
+  // One opening above and one below, as long as a dose tube.
+  sketch gap_plan on xz(113.8 mm) { gaps = rect(2 * half_gap, 72 mm, center: [hatch_x, hatch_z]) }
+  gaps = cut(gap_plan, depth: 62.2 mm)
+  // Closed at the wall end, but for a small hole that a light beam looks through.
+  sketch lid_plan on xz(45.5 mm) { lid = circle(d: bore + 5 mm, center: [hatch_x, hatch_z]) - circle(d: 3.4 mm, center: [hatch_x, hatch_z + 18 mm]) }
+  lid = extrude(lid_plan, 2 mm)
+  // Two more wood screws go through this end into the plywood, so a hard pull on the hatch can't swing the chute out.
+  // Their heads sit flush, and the hatch covers them.
+  sketch anchor_plan on xz(18 mm) { anchors = repeat(circle(d: 11 mm), at: [[hatch_x - 12.5 mm, 75 mm], [hatch_x + 12.5 mm, 75 mm]]) }
+  anchors = extrude(anchor_plan, 28 mm)
+  sketch base_plan on xz(42.5 mm) { base_pad = rect(46 mm, 22 mm, center: [hatch_x, 75.5 mm], corner: 3 mm) & circle(d: bore + 5 mm, center: [hatch_x, hatch_z]) }
+  base_pad = extrude(base_plan, 3.2 mm)
+  anchor_screws = hole(lid.end, at: [[hatch_x - 12.5 mm, 75 mm], [hatch_x + 12.5 mm, 75 mm]], d: 4.2 mm, countersink_d: 8.4 mm)
+  // This block stops the hatch at each end of its half turn.
+  sketch stop_plan on xz(45.5 mm) { stop = rect(4 mm, 8 mm, center: [hatch_x + 26.7 mm, hatch_z]) }
+  stop = extrude(stop_plan, 6 mm)
+  // Doubles the back wall where it meets the housing, the most loaded spot when someone forces the hatch.
+  sketch pad_plan on xz(47.4 mm) { pads = repeat(rect(18 mm, 24 mm, corner: 3 mm), at: [[right_x + 3 mm, 113 mm], [left_x - 3 mm, 113 mm]]) - circle(d: bore, center: [hatch_x, hatch_z]) }
+  pads = extrude(pad_plan, 2.4 mm)
+  // Two ramps lead every lane's tubes to the hatch.
+  sketch ramp_plan on xz(49.6 mm) { ramps = polygon([[right_x, edge - 2.4 mm], [end_x, end_z - 2 mm], [end_x, end_z], [right_x, edge]]) + polygon([[left_x, edge - 2.4 mm], [start_x, start_z - 2 mm], [start_x, start_z], [left_x, edge]]) - circle(d: bore, center: [hatch_x, hatch_z]) }
+  ramps = extrude(ramp_plan, 66.4 mm)
+  // Front and back walls keep a tube square to the hatch.
+  sketch wall_plan on xz(49.6 mm) { wall = polygon([[start_x, start_z - 2 mm], [left_x, edge - 2.4 mm], [right_x, edge - 2.4 mm], [end_x, end_z - 2 mm], [end_x, neck], [start_x, neck]]) - circle(d: bore, center: [hatch_x, hatch_z]) }
+  back_wall = extrude(wall_plan, 1.8 mm)
+  sketch front_plan on xz(114.2 mm) { front = polygon([[start_x, start_z - 2 mm], [left_x, edge - 2.4 mm], [right_x, edge - 2.4 mm], [end_x, end_z - 2 mm], [end_x, neck], [start_x, neck]]) - circle(d: bore, center: [hatch_x, hatch_z]) - repeat(circle(d: 9 mm), at: [[-88 mm, 148 mm], [-6 mm, 148 mm], [88 mm, 148 mm]]) }
+  front_wall = extrude(front_plan, 1.8 mm)
+  // Under the two lanes, the walls lean out toward the top, so a tube that slid along its lane is steered back in line.
+  sketch funnel_plan on yz(funnel_x) { funnel = polygon([[-49.6 mm, neck - 0.5 mm], [-51.4 mm, neck - 0.5 mm], [-46.8 mm, top], [-45 mm, top]]) + polygon([[-114.2 mm, neck - 0.5 mm], [-116 mm, neck - 0.5 mm], [-119 mm, top], [-117.2 mm, top]]) }
+  funnel = extrude(funnel_plan, end_x - funnel_x)
+  sketch side_plan on xz(49.6 mm) { sides = rect(2 mm, neck - 64 mm, center: [start_x + 1 mm, (neck + 64 mm) / 2]) + rect(2 mm, top - end_z + 2 mm, center: [end_x - 1 mm, (top + end_z - 2 mm) / 2]) }
+  sides = extrude(side_plan, 66.4 mm)
+  // Bosses stand it off the plywood. A driver reaches their screws through the front wall.
+  sketch boss_plan on xz(49.6 mm) { bosses = repeat(circle(d: 11 mm), at: [[-88 mm, 148 mm], [-6 mm, 148 mm], [88 mm, 148 mm]]) }
+  bosses = extrude(boss_plan, 31.6 mm, down: true)
+  sketch screw_plan on xz(52 mm) { screws = repeat(circle(d: 4.2 mm), at: [[-88 mm, 148 mm], [-6 mm, 148 mm], [88 mm, 148 mm]]) }
+  screws = cut(screw_plan, depth: 40 mm)
+  // Screw posts for the hatch's front plate.
+  sketch post_plan on xz(116 mm) { posts = repeat(circle(d: 7 mm), at: [[-112.5 mm, 113 mm], [-24 mm, 107.5 mm], [-75.5 mm, 71 mm], [-23.5 mm, 71 mm]]) }
+  posts = extrude(post_plan, 14 mm, down: true)
+  post_holes = hole(posts.start, at: [[-112.5 mm, 113 mm], [-24 mm, 107.5 mm], [-75.5 mm, 71 mm], [-23.5 mm, 71 mm]], d: 2.5 mm, depth: 12 mm)
+  // Two beams look across and see each tube fall.
+  frame right_face = place(origin: [end_x, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_face = place(origin: [start_x, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  beams_a = hole(right_face, at: [[-65 mm, 150 mm], [-98 mm, 150 mm]], d: 3.4 mm, depth: 3 mm)
+  beams_b = hole(left_face, at: [[65 mm, 150 mm], [98 mm, 150 mm]], d: 3.4 mm, depth: 3 mm)
+  frame beam_r1 = place(origin: [end_x, -65 mm, 150 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame beam_r2 = place(origin: [end_x, -98 mm, 150 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame beam_l1 = place(origin: [start_x, -65 mm, 150 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame beam_l2 = place(origin: [start_x, -98 mm, 150 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame beam_back = place(origin: [hatch_x, -45.5 mm, hatch_z + 18 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame hatch = place(origin: [hatch_x, 0, hatch_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

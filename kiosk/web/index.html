@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-token="%TOKEN%" data-demo="%DEMO%">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall health kiosk</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-stage="on">
+<main id="screen" aria-label="Kiosk screen">
+  <canvas id="stage" aria-label="Live picture of you, with a spot lit up"></canvas>
+  <video id="camera" muted playsinline hidden></video>
+  <header id="top"></header>
+  <section id="sheet" tabindex="-1"></section>
+  <footer id="foot">
+    <button id="sos" type="button">Emergency</button>
+    <button id="home" type="button">Home</button>
+    <button id="leave" type="button" hidden>I'm done</button>
+  </footer>
+  <!-- This part is plain page text on purpose: it works with no network, no dispenser and no AI. -->
+  <dialog id="emergency" aria-labelledby="sos-title">
+    <h1 id="sos-title">Get help now</h1>
+    <p class="lead">This kiosk can't call for you. Use a phone.</p>
+    <div class="numbers">
+      <div data-kind="911"><b>911</b><span>Trouble breathing, chest pain, weakness on one side, slurred speech, fainting, heavy bleeding, or a face or throat that's swelling</span></div>
+      <div data-kind="poison"><b>1-800-222-1222</b><span>Poison Control, day or night. Call if someone took too much medicine, or a child got into it, even if they seem fine. Call 911 if they collapse or can't breathe</span></div>
+      <div data-kind="988"><b>988</b><span>Call or text if you're thinking about suicide or feel you can't cope</span></div>
+    </div>
+    <p id="address"></p>
+    <button type="button" class="big" id="sos-close">Close</button>
+  </dialog>
+</main>
+<aside id="demo" hidden></aside>
+<div id="live" aria-live="polite" class="hide"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

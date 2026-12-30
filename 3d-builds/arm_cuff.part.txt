@@ -1,0 +1,11 @@
+partdown 3
+part "Arm cuff" {
+  mass 140 g
+  color "#3b5f8a"
+  bought
+  designation "Arm cuff that comes with the BP7100"
+  // rough: a rolled stand-in, 74 across and 140 long. The mass is a guess.
+  sketch plan on xy(118.5 mm) { roll = circle(d: 74 mm, center: [172 mm, -43.5 mm]) - circle(d: 26 mm, center: [172 mm, -43.5 mm]) }
+  roll = extrude(plan, 140 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

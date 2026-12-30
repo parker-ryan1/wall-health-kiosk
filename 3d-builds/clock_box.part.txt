@@ -1,0 +1,18 @@
+partdown 3
+part "Clock cover" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#c9d3cd"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // Screwed over the clock, so its coin cell is never loose behind the door. Slots let it feel the lanes' air.
+  sketch plan on xy { shape = rect(32 mm, 24 mm, corner: 2 mm) + rect(52 mm, 10 mm, corner: 3 mm) }
+  block = extrude(plan, 2.4 mm)
+  sketch top_plan on xy { shape = rect(32 mm, 24 mm, corner: 2 mm) }
+  dome = extrude(top_plan, 13 mm)
+  sketch room_plan on xy(11 mm) { room = rect(28 mm, 20 mm, corner: 1 mm) }
+  room = cut(room_plan, depth: 11 mm)
+  sketch slot_plan on dome.top { slots = repeat(slot(from: [0, -7 mm], to: [0, 7 mm], width: 2 mm), at: row(from: [-10 mm, 0], to: [10 mm, 0], count: 5)) }
+  slots = cut(slot_plan, depth: 3 mm)
+  screws = hole(block.top.near([21 mm, 0, 2.4 mm]), at: [[-21 mm, 0], [21 mm, 0]], d: 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

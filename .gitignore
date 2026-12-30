@@ -1,0 +1,15 @@
+data/
+data-demo/
+kiosk.env
+certs/
+__pycache__/
+.pio/
+*.exe
+controller/sim/sim_box_*
+kiosk/web/vendor/
+__pycache__/
+*.pyc
+.pio/
+*.bak
+*.exe
+.~*

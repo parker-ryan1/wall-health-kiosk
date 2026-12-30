@@ -1,0 +1,11 @@
+partdown 3
+part "Blood pressure monitor" {
+  mass 380 g
+  color "#e9ecee"
+  bought
+  designation "Omron 3 Series BP7100"
+  // rough: 130 x 102 x 79 is from sellers' pages, and the outline is a stand-in. The mass with cells is a guess.
+  sketch plan on yz(-5 mm) { body = polygon([[-35.5 mm, 10.6 mm], [-137 mm, 10.6 mm], [-137 mm, 45 mm], [-60 mm, 89.6 mm], [-35.5 mm, 89.6 mm]], corner: 6 mm) }
+  body = extrude(plan, 130 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Dose tube" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#f3efe7"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  or made by injection_mold, material "PP" (density: 905 kg/m3)
+  param d = 34 mm in 33..38 mm "Diameter"
+  param long = 50 mm "Length"
+  param wall = 1.6 mm "Wall"
+  // why: 34 mm wide and 60 mm long with its cap, so it is bigger than the small-parts test cylinder (31.7 mm).
+  sketch plan on xy { disc = circle(d: d) }
+  tube = extrude(plan, long)
+  // Holds one dose, still sealed in its own printed packet.
+  hollow = shell(open: tube.top, wall: wall)
+  soft = fillet(edges(tube.bottom, tube.sides), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // For tubes placed from the lane's back face, which looks at the wall.
+  frame lane_seat = place(origin: [0, 0, -7.2 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  frame rim = place(tube.top, at: [0, 0])
+}

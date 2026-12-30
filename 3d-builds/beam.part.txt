@@ -1,0 +1,11 @@
+partdown 3
+part "Break-beam sensor half" {
+  mass 3 g
+  color "#23282b"
+  bought
+  designation "Adafruit 2167, one half of a pair"
+  // 20 x 10 x 8 from the seller's page.
+  sketch plan on xy { body = rect(20 mm, 10 mm, corner: 1 mm) }
+  body = extrude(plan, 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

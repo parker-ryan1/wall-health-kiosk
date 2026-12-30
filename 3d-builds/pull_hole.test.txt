@@ -1,0 +1,84 @@
+{
+ "title": "Pulling the hatch, round the knob",
+ "format": "5.160",
+ "target": 2,
+ "body": "hatch_front",
+ "inputs": [
+  "hatch.wheel_d"
+ ],
+ "partMaterial": "ABS-like resin",
+ "madeFor": {
+  "loads": "source=d1xxngag2166136261;axis=z;parts=0k7kk,2,1 1t0rn,1,0 20aox,1,0 2bns9,1,0 2so3c,1,0 31nq7,4,0 31pja,8,0 3iv3f,1,0 40t0x,1,0 4h9r5,2,0 4oqnp,1,0 66mmr,1,0 68hwa,8,0 87kg4,1,0 8ddmh,1,0 9zuns,2,0 aitkd,1,0 b1c46,1,0 c7i89,1,0 cvlg0,1,0 ddkj2,2,0 dm4tu,1,0 ew7kc,1,1 fhec9,6,1 fshc5,1,1 gp3ep,1,0 hsgvf,1,0 imuje,1,0 j7fgz,1,0 jipy9,1,0 mqyj3,2,0 oh5if,1,0 ol8sp,1,0 p1ejs,1,0 pdnpq,1,0 pkoaj,1,0 rvfg0,1,1 td6vj,1,0 w3ryk,1,0 w67ba,1,0 x2s92,1,0 x6cjd,2,0 yk7b0,2,0 z1rmq,4,0 zgv6h,1,0 zpyu8,1,0;0k7kk:contact=-119.5,-19.5,-119.5,-19.5 -138,-117,-138,-121.5 59,122,59,122;ew7kc:contact=-119.5,-19.5,-76.5,-22.5 -138,-117,-138,-117 59,122,62,116;fhec9:contact=-119.5,-19.5,-59.5,-39.5 -138,-117,-129,-121 59,122,102,112;fshc5:contact=-119.5,-19.5,-119.5,-19.5 -138,-117,-119,-117 59,122,59,122;rvfg0:contact=-119.5,-19.5,-119.5,-19.5 -138,-117,-138,-117 59,122,59,63.6;fshc5:material=ABS-like resin;ew7kc:material=ABS-like resin;hatch.wheel_d @ hatch.wheel_d:mm1:54 @ hatch.wheel_d=54;fshc5:layout=27600,0,-8,-68.5,121,100,21,63;ew7kc:layout=4910,0,-49.5,-93.4,89,100,21,63;#=1o16yli",
+  "touches": "0=0.87;0:fshc5=0.76;1=1;1:fshc5=0.75;1:ew7kc=1;2=1;2:fshc5=0.76;2:ew7kc=1;3=1;3:fshc5=0.75;3:ew7kc=1;4=1;4:fshc5=1;4:ew7kc=1;5=1;5:fshc5=1;5:ew7kc=1;6=1;6:fshc5=1;6:ew7kc=1;7=1;7:fshc5=1;7:ew7kc=1",
+  "strength": "formed=",
+  "answer": "source=d1xxngag2166136261;axis=z;solid=653830499;strength=4083444532;up=[0,0,1];asked=3416831793;seconds=12",
+  "edges": "qwvbdw=x -36~-36 -119.5~-19.5 near max0:-38.7 max:-19.5,y -117~-117 -117~-117 near min:-117 min:-117,z 89~89 59~122 middle min0:78.2 max0:99.8|plate hole [0,-1,0] from [-60.3,-121,78.2] to [-38.7,-117,99.8] 0t7z-mzok-58-5o4t-0fzg-@3nu9;111w0hi=x -63~-63 -119.5~-19.5 near min0:-60.3 max1:-73.8,y -117~-117 -117~-117 near min:-117 min:-117,z 89~89 59~122 middle min0:78.2 max0:99.8|plate hole [0,-1,0] from [-60.3,-121,78.2] to [-38.7,-117,99.8] 0t7z-mzok-58-5o4t-0fzg-@3nu9|plate hole [0,-1,0] from [-77.2,-121,69.3] to [-73.8,-117,72.7] 0t7z-qfq7-314-xlge-5o4t-@zgf9;qnmqiy=x -40~-40 -119.5~-19.5 near max0:-38.7 max1:-47.8,y -117~-117 -117~-117 near min:-117 min:-117,z 98.5~98.5 59~122 near max0:99.8 min0:78.2|plate hole [0,-1,0] from [-60.3,-121,78.2] to [-38.7,-117,99.8] 0t7z-mzok-58-5o4t-0fzg-@3nu9|plate hole [0,-1,0] from [-51.2,-121,105.3] to [-47.8,-117,108.7] 0t7z-covz-314-xlge-0fzg-@jagc;1xgbmax=x -49.5~-49.5 -119.5~-19.5 middle min0:-60.3 max0:-38.7,y -117~-117 -117~-117 near min:-117 min:-117,z 75.5~75.5 59~122 near min0:78.2 min:59|plate hole [0,-1,0] from [-60.3,-121,78.2] to [-38.7,-117,99.8] 0t7z-mzok-58-5o4t-0fzg-@3nu9"
+ },
+ "partBox": [
+  [-119.5,-138,59],
+  [-19.5,-117,122]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "plate hole [0,-1,0] from [-114.2,-121,111.3] to [-110.8,-117,114.7] 0t7z-kdlf-314-eyp0-5o4t-@4q1z"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "plate hole [0,-1,0] from [-25.7,-121,105.8] to [-22.3,-117,109.2] 0t7z-swec-314-5o4t-xlge-@9d4w"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "plate hole [0,-1,0] from [-77.2,-121,69.3] to [-73.8,-117,72.7] 0t7z-qfq7-314-xlge-5o4t-@zgf9"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "plate hole [0,-1,0] from [-25.2,-121,69.3] to [-21.8,-117,72.7] 0t7z-v3ar-314-xlge-0fzg-@2h52"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "By the knob 1",
+   "faces": [
+    "plate flat [0,1,0] from [-119.5,-117,59] to [-19.5,-117,122] 0t7z-lpm3-93-@cva5"
+   ],
+   "spot": ["-36 mm","-117 mm","89 mm"],
+   "force": [0,"-25 N",0]
+  },
+  {
+   "name": "By the knob 2",
+   "faces": [
+    "plate flat [0,1,0] from [-119.5,-117,59] to [-19.5,-117,122] 0t7z-lpm3-93-@cva5"
+   ],
+   "spot": ["-63 mm","-117 mm","89 mm"],
+   "force": [0,"-25 N",0]
+  },
+  {
+   "name": "By the knob 3",
+   "faces": [
+    "plate flat [0,1,0] from [-119.5,-117,59] to [-19.5,-117,122] 0t7z-lpm3-93-@cva5"
+   ],
+   "spot": ["-40 mm","-117 mm","98.5 mm"],
+   "force": [0,"-25 N",0]
+  },
+  {
+   "name": "By the knob 4",
+   "faces": [
+    "plate flat [0,1,0] from [-119.5,-117,59] to [-19.5,-117,122] 0t7z-lpm3-93-@cva5"
+   ],
+   "spot": ["-49.5 mm","-117 mm","75.5 mm"],
+   "force": [0,"-25 N",0]
+  }
+ ]
+}

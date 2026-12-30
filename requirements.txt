@@ -1,0 +1,13 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+cryptography>=43
+httpx>=0.27
+numpy>=2
+# Only the real box needs these. Demo mode runs without them.
+pyserial>=3.5
+bleak>=0.22
+anthropic
+vosk
+opencv-python-headless>=4.10
+# Only for the tests
+pytest>=8

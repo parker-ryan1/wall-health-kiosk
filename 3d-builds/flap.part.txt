@@ -1,0 +1,18 @@
+partdown 3
+part "Drop-down panel" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#14171a"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // Folds down to reach the pill tray and the blood pressure monitor, and makes a small shelf.
+  sketch plan on xz(141.9 mm) { plate = rect(255 mm, 90 mm, center: [0, 55.3 mm], corner: 1 mm) }
+  plate = extrude(plan, 4 mm)
+  // Hollowed behind to save resin.
+  sketch light_plan on plate.back { pockets = repeat(rect(78.5 mm, 74 mm, corner: 3 mm), at: [[-81 mm, 57 mm], [0, 57 mm], [81 mm, 57 mm]]) }
+  light = cut(light_plan, depth: 2 mm)
+  sketch pull_plan on plate.front { pull = rect(90 mm, 3 mm, center: [0, 97 mm], corner: 1 mm) }
+  pull = extrude(pull_plan, 6 mm)
+  sketch pin_plan on yz { pin = circle(d: 2.1 mm, center: [-143.9 mm, 12 mm]) }
+  pins = cut(pin_plan)
+  frame hinge = place(origin: [0, -143.9 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

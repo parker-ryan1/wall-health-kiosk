@@ -1,0 +1,16 @@
+partdown 3
+part "Hatch front plate" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#f3efe7"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // Closes the hatch's front end, and walls off the space round the knob from the rest of the cabinet.
+  // 4 mm thick, with four screws, so the hatch can't be pulled out by its knob. The upper two are behind the door.
+  // The lower two are in the knob's recess, so they need tamper-resistant heads.
+  sketch plan on xz(117 mm) { plate = rect(100 mm, 58 mm, center: [-69.5 mm, 93 mm]) + rect(93 mm, 6 mm, center: [-69.5 mm, 62 mm]) - circle(d: 21.6 mm, center: [-49.5 mm, 89 mm]) - circle(d: 3.4 mm, center: [-49.5 mm, 107 mm]) - repeat(circle(d: 3.4 mm), at: [[-112.5 mm, 113 mm], [-24 mm, 107.5 mm], [-75.5 mm, 71 mm], [-23.5 mm, 71 mm]]) }
+  plate = extrude(plan, 4 mm)
+  sketch hood_plan on xz(121 mm) { hood = rect(2.2 mm, 37.4 mm, center: [-118.4 mm, 82.7 mm]) + rect(2.2 mm, 37.4 mm, center: [-20.6 mm, 82.7 mm]) + rect(100 mm, 1.8 mm, center: [-69.5 mm, 100.5 mm]) }
+  hood = extrude(hood_plan, 17 mm)
+  frame beam_front = place(origin: [-49.5 mm, -121 mm, 107 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

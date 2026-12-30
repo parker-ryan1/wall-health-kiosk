@@ -1,0 +1,12 @@
+partdown 3
+part "Door splice" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#14171a"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  param side: count = 1 in -1..1 "-1 left, 1 right"
+  // Glued across the seam behind the door's face.
+  sketch plan on xz(138 mm) { strip = rect(12 mm, 80 mm, center: [side * 128 mm, 315 mm], corner: 1 mm) }
+  strip = extrude(plan, 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

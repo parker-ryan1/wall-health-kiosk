@@ -1,0 +1,13 @@
+partdown 3
+part "Cubby lip" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#f3efe7"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // Glued to the box's front edges. With the plywood cubby it meets the closed door all round, so nothing gets past into the cabinet.
+  sketch lip_plan on xz(126.2 mm) { lip = rect(133.8 mm, 2 mm, center: [61.4 mm, 9.2 mm]) + rect(2 mm, 84.8 mm, center: [127.3 mm, 50.6 mm]) }
+  lip = extrude(lip_plan, 11.8 mm)
+  sketch flange_plan on xz(126.2 mm) { flange = rect(133.8 mm, 5 mm, center: [61.4 mm, 6.5 mm]) + rect(7 mm, 84.8 mm, center: [130.8 mm, 50.6 mm]) - rect(14 mm, 6 mm, center: [90 mm, 5 mm]) }
+  flange = extrude(flange_plan, 1.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

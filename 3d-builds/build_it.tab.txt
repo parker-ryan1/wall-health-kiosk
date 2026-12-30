@@ -1,0 +1,1270 @@
+{
+ "title": "Build it",
+ "about": "Parts to buy, cut, print and wire",
+ "show": "build",
+ "format": "4.160",
+ "inputs": [
+  "monitor.w = 222 mm",
+  "monitor.h = 355 mm",
+  "monitor.t = 10 mm",
+  "dose_tube.d = 34 mm",
+  "wheel.wheel_d = 45 mm",
+  "hatch.wheel_d = 54 mm"
+ ],
+ "buy": [
+  {
+   "name": "15.6 inch 1080p portable touch monitor",
+   "parts": [
+    "monitor.part"
+   ],
+   "count": 1,
+   "note": "About $89. HDMI and USB-C, with speakers."
+  },
+  {
+   "name": "Dell Wyse 5070 slim, used, with its power adapter",
+   "parts": [
+    "computer.part"
+   ],
+   "count": 1,
+   "note": "About $68 for 4 GB. The adapter stays outside the box."
+  },
+  {
+   "name": "DisplayPort to HDMI adapter",
+   "count": 1,
+   "note": "About $7, estimated. Match it to the monitor's socket."
+  },
+  {
+   "name": "Logitech C270 webcam",
+   "parts": [
+    "webcam.part"
+   ],
+   "count": 1,
+   "note": "About $24."
+  },
+  {
+   "name": "Dispenser controller, ESP32-S3-DevKitC-1",
+   "parts": [
+    "controller.part"
+   ],
+   "count": 1,
+   "note": "About $16."
+  },
+  {
+   "name": "Waveshare SC09 servo",
+   "parts": [
+    "servo.part"
+   ],
+   "count": 2,
+   "note": "About $18 for two."
+  },
+  {
+   "name": "Waveshare Bus Servo Adapter (A)",
+   "parts": [
+    "servo_board.part"
+   ],
+   "count": 1,
+   "note": "About $5. Its page asks for 9 to 12.6 V, but the SC09 takes at most 8.4 V. Test it at 5 V on a desk first. Never feed it 12 V."
+  },
+  {
+   "name": "Adafruit 5188 clock and a CR1220 cell",
+   "parts": [
+    "clock.part"
+   ],
+   "count": 1,
+   "note": "About $15. The cell is dangerous if swallowed. It goes under the screwed cover."
+  },
+  {
+   "name": "Adafruit 2167 beam sensors, one half of a pair",
+   "parts": [
+    "beam.part"
+   ],
+   "count": 6,
+   "note": "About $9 for three pairs."
+  },
+  {
+   "name": "Adafruit 158 hall sensors",
+   "count": 2,
+   "note": "About $4 for two. They need 5 V, and a pull-up to 3.3 V on the signal."
+  },
+  {
+   "name": "4 × 2 mm disc magnets",
+   "count": 2,
+   "note": "About $3, estimated. Dangerous if swallowed, so glue them deep in the wheels and lock spares away."
+  },
+  {
+   "name": "Two-port USB-C charger, 5 V 3 A a port",
+   "count": 1,
+   "note": "About $15, estimated. Buy a safety-listed one. It stays outside the box."
+  },
+  {
+   "name": "Adafruit 4090 USB-C breakout",
+   "parts": [
+    "usb_board.part"
+   ],
+   "count": 1,
+   "note": "About $3."
+  },
+  {
+   "name": "Pololu 2810 power switch",
+   "parts": [
+    "power_switch.part"
+   ],
+   "count": 1,
+   "note": "About $5."
+  },
+  {
+   "name": "16 mm push buttons",
+   "parts": [
+    "button.part"
+   ],
+   "count": 2,
+   "note": "Confirm button about $3, latching camera switch about $2, both estimated."
+  },
+  {
+   "name": "Door switch",
+   "count": 1,
+   "note": "About $3, estimated. It cuts the servo power while the door is open."
+  },
+  {
+   "name": "19 mm keyed cam lock, 30 mm body",
+   "parts": [
+    "lock.part"
+   ],
+   "count": 1,
+   "note": "About $7, estimated."
+  },
+  {
+   "name": "Enclosed push-to-open catch",
+   "count": 1,
+   "note": "About $4, estimated. No loose magnets."
+  },
+  {
+   "name": "Two 2 mm steel pins for the drop-down panel",
+   "count": 1,
+   "note": "About $4, estimated, with the four M4 × 60 hinge bolts and lock nuts. Get the bolts with tamper-resistant heads."
+  },
+  {
+   "name": "Quiet 5 V fan, 40 × 40 × 10 mm",
+   "parts": [
+    "fan.part"
+   ],
+   "count": 1,
+   "note": "About $6, estimated. It runs whenever the computer does."
+  },
+  {
+   "name": "Screws, wire and an inline 2 A servo fuse",
+   "count": 1,
+   "note": "About $18, estimated. Three 1/4 × 2 1/2 inch lag screws, wood screws, M3 screws, short ribbon."
+  },
+  {
+   "name": "Tamper-resistant screws and their driver bit",
+   "count": 1,
+   "note": "About $3, estimated. M3 for the hatch's front plate and the door's bottom edge, and small wood screws for the hinge leaves. Lock the bit away."
+  },
+  {
+   "name": "Flat cord cover with strain relief",
+   "count": 1,
+   "note": "About $6, estimated. For the three cables down the wall."
+  },
+  {
+   "name": "1/2 inch birch plywood, 2 × 4 ft",
+   "parts": [
+    "back.part",
+    "side_left.part",
+    "side_right.part",
+    "top.part",
+    "bottom.part",
+    "divider.part",
+    "cubby_top.part",
+    "cubby_side.part"
+   ],
+   "count": 1,
+   "note": "About $10, estimated. All eight boards fit on it with 1/8 inch saw cuts, and about 15 inches of its length is left over."
+  },
+  {
+   "name": "Omron BP7100 upper arm monitor",
+   "parts": [
+    "cuff.part",
+    "arm_cuff.part"
+   ],
+   "count": 1,
+   "note": "About $37, with its cuff."
+  },
+  {
+   "name": "Basic digital oral thermometer, with a storage case",
+   "parts": [
+    "thermometer.part"
+   ],
+   "count": 1,
+   "note": "About $6. Its button cell is dangerous if swallowed, so check that the battery door is tight. Clean it before and after each use. Mouth only."
+  },
+  {
+   "name": "ABS-like resin, 1 kg bottles",
+   "count": 2,
+   "note": "About $38 for two. The parts weigh about 1.56 kg, or about 1.8 kg with a guessed 15% for supports. That leaves about 0.2 kg spare, so a failed door half could mean a third at about $19."
+  },
+  {
+   "name": "Child-resistant sealed single-dose packets, one tablet each",
+   "count": 1,
+   "note": "No child-resistant packets, no medicine. Never load loose tablets. Not in the $428 total. 200 mg ibuprofen and 325 mg acetaminophen. Never two-tablet ibuprofen packets. Check that they fit the 30.8 mm bore before you print tubes."
+  },
+  {
+   "name": "Wood glue, white paint, super glue and foam tape",
+   "count": 1,
+   "note": "Not in the $428 total. Use what you have."
+  }
+ ],
+ "tools": [
+  "Phrozen Sonic Mega 8K V2",
+  "Wash and cure setup",
+  "Nitrile gloves",
+  "Safety glasses",
+  "Dust mask",
+  "Saw",
+  "Drill and bits",
+  "28 mm Forstner bit",
+  "Hex keys",
+  "M3 tap",
+  "Stud finder",
+  "Level",
+  "Socket wrench",
+  "Soldering iron",
+  "Multimeter"
+ ],
+ "before": [
+  {
+   "title": "Buy the measured parts first",
+   "note": "Get the monitor, a servo, the webcam, the lock and the boards.\nSome of their sizes here are guesses.\nMeasure them, and change the design before you print."
+  },
+  {
+   "title": "Print and try one lane first",
+   "note": "Print one lane, one wheel and four tubes with caps.\nLoad it and turn it 50 times by hand.\nPrint the rest only if it never jams."
+  },
+  {
+   "title": "Check that your packets fit",
+   "note": "Try the sealed packets in a 30.8 mm hole.\nTwo acetaminophen packets must fit one tube together, still sealed.\nIf they don't fit, stop and change the tube before you print."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "back.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the back",
+     "note": "Wear eye protection and a dust mask, and work outside or with a vacuum.\nCut the back and both sides from one end of the sheet, side by side.\nSet the lag holes on the line of your wall stud.",
+     "do": {
+      "tool": "circular_saw",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Drill its holes",
+     "do": {
+      "tool": "drill",
+      "on": "holes"
+     }
+    },
+    {
+     "title": "Sand and paint it white",
+     "do": [
+      {
+       "tool": "sanding_block",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ],
+   "blank": [
+    "{back.width + 6 mm}",
+    "{back.thick}",
+    "{back.height + 6 mm}"
+   ]
+  },
+  {
+   "parts": [
+    "side_left.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the left side",
+     "note": "Cut both sides together so they match.",
+     "do": {
+      "tool": "circular_saw",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Drill its holes",
+     "do": {
+      "tool": "drill",
+      "on": "holes"
+     }
+    },
+    {
+     "title": "Sand and paint it white",
+     "do": [
+      {
+       "tool": "sanding_block",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "side_right.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the right side",
+     "do": {
+      "tool": "circular_saw",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Drill its holes and pockets",
+     "note": "The two 28 mm pockets go in from the inside.\nLeave 4 mm of wood for the button nuts.",
+     "do": {
+      "tool": "drill",
+      "on": "holes + pockets"
+     }
+    },
+    {
+     "title": "Sand and paint it white",
+     "do": [
+      {
+       "tool": "sanding_block",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "top.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the top",
+     "do": {
+      "tool": "circular_saw",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Sand and paint it white",
+     "do": [
+      {
+       "tool": "sanding_block",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bottom.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the bottom",
+     "note": "The 20 mm hole is for the three low-voltage cables.",
+     "do": {
+      "tool": "circular_saw",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Drill its holes",
+     "do": {
+      "tool": "drill",
+      "on": "holes"
+     }
+    },
+    {
+     "title": "Sand and paint it white",
+     "do": [
+      {
+       "tool": "sanding_block",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "divider.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the divider",
+     "note": "Use an offcut. It fits between the sides, so trim it to your box.",
+     "do": {
+      "tool": "circular_saw",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Drill its holes",
+     "do": {
+      "tool": "drill",
+      "on": "holes"
+     }
+    },
+    {
+     "title": "Sand and paint it white",
+     "do": [
+      {
+       "tool": "sanding_block",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cubby_top.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the cubby's top",
+     "note": "Use an offcut, and trim it to your box.",
+     "do": {
+      "tool": "circular_saw",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Sand and paint it white",
+     "do": [
+      {
+       "tool": "sanding_block",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cubby_side.part"
+   ],
+   "inputs": ["method = Saw"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the cubby's upright",
+     "note": "Use an offcut, and trim it to fit under the top.",
+     "do": {
+      "tool": "circular_saw",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Sand and paint it white",
+     "do": [
+      {
+       "tool": "sanding_block",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "door.part"
+   ],
+   "inputs": ["method = SLA print"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Print the two door halves",
+     "note": "Stand each on its seam edge, tilted 10 to 15 degrees, wide side along the 330 mm.\nPut supports on the inside only.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    },
+    {
+     "title": "Wash, dry and cure",
+     "note": "Wear gloves and eye protection, with fresh air.\nWashing alcohol catches fire easily. Keep it from flames, sparks and heaters, and let parts dry before the lamp.\nCure it fully, inside too.",
+     "do": {
+      "tool": "uv_lamp",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cover.part",
+    "flap.part"
+   ],
+   "inputs": ["method = SLA print"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Print the cover and drop-down panel",
+     "note": "Stand them on a long edge, tilted 15 degrees.\nKeep supports off the front.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    },
+    {
+     "title": "Wash, dry and cure",
+     "note": "Wear gloves and eye protection, with fresh air.\nWashing alcohol catches fire easily. Keep it from flames, sparks and heaters, and let parts dry before the lamp.\nCure it fully, inside too.",
+     "do": {
+      "tool": "uv_lamp",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lane.part",
+    "wheel.part",
+    "dose_tube.part",
+    "dose_cap.part"
+   ],
+   "inputs": ["method = SLA print"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Print the lanes, wheels and tubes",
+     "note": "Keep supports out of the bores and off the tubes' round sides.\nA tube must roll freely in its lane.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    },
+    {
+     "title": "Wash, dry and cure",
+     "note": "Wear gloves and eye protection, with fresh air.\nWashing alcohol catches fire easily. Keep it from flames, sparks and heaters, and let parts dry before the lamp.\nCure it fully, inside too.",
+     "do": {
+      "tool": "uv_lamp",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "chute.part",
+    "hatch.part",
+    "hatch_front.part",
+    "tray.part"
+   ],
+   "inputs": ["method = SLA print"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Print the chute, hatch and tray",
+     "note": "Tilt them 15 to 20 degrees.\nKeep supports out of the hatch's bore and off the ramps.\nThe hatch must turn freely with no wobble.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    },
+    {
+     "title": "Wash, dry and cure",
+     "note": "Wear gloves and eye protection, with fresh air.\nWashing alcohol catches fire easily. Keep it from flames, sparks and heaters, and let parts dry before the lamp.\nCure it fully, inside too.",
+     "do": {
+      "tool": "uv_lamp",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "caddy.part"
+   ],
+   "inputs": ["method = SLA print"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Print the side cups",
+     "note": "Open end up, tilted, with the bottom drain holes clear so resin can run out.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    },
+    {
+     "title": "Wash, dry and cure",
+     "note": "Wear gloves and eye protection, with fresh air.\nWashing alcohol catches fire easily. Keep it from flames, sparks and heaters, and let parts dry before the lamp.\nCure it fully, inside too.",
+     "do": {
+      "tool": "uv_lamp",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cubby.part",
+    "hinge.part",
+    "strike.part",
+    "splice.part",
+    "bar.part",
+    "clip.part",
+    "board_plate.part",
+    "clock_box.part",
+    "cable_plate.part",
+    "eye_trim.part",
+    "shutter.part"
+   ],
+   "inputs": ["method = SLA print"],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Print the small fittings",
+     "note": "Print the hinge leaves lying on their flat face.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    },
+    {
+     "title": "Wash, dry and cure",
+     "note": "Wear gloves and eye protection, with fresh air.\nWashing alcohol catches fire easily. Keep it from flames, sparks and heaters, and let parts dry before the lamp.\nCure it fully, inside too.",
+     "do": {
+      "tool": "uv_lamp",
+      "on": "all"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Glue and screw the box together",
+   "note": "Drill pilot holes in the plywood edges.\nThree screws a side, and check that it's square.",
+   "moves": [
+    {
+     "add": "side_left",
+     "on": "back",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "side_right",
+     "on": "back",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "top",
+     "on": "back",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "bottom",
+     "on": "back",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Screw the empty box to a stud",
+   "note": "Find the stud, and check for pipes and wires.\nThe bottom of the box goes 1.2 m above the floor, with nothing to climb on below it.\nDrill a 3/16 inch pilot hole in the middle of the stud for each lag screw, as deep as the screw goes.\nDrive the three lag screws.\nThe two anchor screws only stop twisting.\nPull hard on it before you add anything."
+  },
+  {
+   "title": "Fit the hinge leaves",
+   "note": "Add glue behind each one, and use tamper-resistant screws.",
+   "moves": [
+    {
+     "add": "hinges",
+     "on": "side_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the divider",
+   "note": "Screw it through both sides, and seal its edges with foam tape.\nPut foam where the closed door meets it.",
+   "moves": [
+    {
+     "add": "divider",
+     "on": "back",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the computer",
+   "note": "Have someone hold the computer in place.\nSlide the two lower clips in from the sides and screw them down, then the upper two.",
+   "moves": [
+    {
+     "add": "computer",
+     "on": "back",
+     "from": "-y"
+    },
+    {
+     "add": "clip_low_right",
+     "on": "back",
+     "from": "-y",
+     "by": "screw",
+     "slide": [
+      "13 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "clip_low_left",
+     "on": "back",
+     "from": "-y",
+     "by": "screw",
+     "slide": [
+      "-13 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "clip_top_right",
+     "on": "back",
+     "from": "-y",
+     "by": "screw",
+     "slide": [
+      "13 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "clip_top_left",
+     "on": "back",
+     "from": "-y",
+     "by": "screw",
+     "slide": [
+      "-13 mm",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the boards",
+   "note": "Wire them on a table first, from the wiring table in the project's README.\nTest the servo adapter at 5 V. Never connect 12 V, which would damage the servos.\nPut the 2 A fuse in the servo wire.\nThe charger and the computer's adapter stay outside.",
+   "moves": [
+    {
+     "add": "board_plate",
+     "on": "back",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "controller",
+      "servo_board",
+      "power_switch",
+      "usb_board"
+     ],
+     "on": "board_plate",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the clock, fan and cable plate",
+   "note": "The clock goes on the left wall by the lanes, under its screwed cover.\nThe fan blows out through the right side.\nPass the three cables through, then screw the plate over the hole.",
+   "moves": [
+    {
+     "add": "clock",
+     "on": "side_left",
+     "from": "-y"
+    },
+    {
+     "add": "clock_box",
+     "on": "side_left",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "fan",
+     "on": "side_right",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "cable_plate",
+     "on": "bottom",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the lock strike",
+   "note": "Glue it, and add two screws from inside.",
+   "moves": [
+    {
+     "add": "strike",
+     "on": "side_right",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the two side buttons",
+   "note": "The top one cuts the webcam's 5 V wire, so the camera and its microphone both go off.",
+   "moves": [
+    {
+     "add": [
+      "confirm_button",
+      "camera_switch"
+     ],
+     "on": "side_right",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Seal a magnet in each wheel",
+   "note": "Glue it deep in its pocket and fill over it.\nWait until it's hard, and try to pry it out.",
+   "moves": [
+    {
+     "add": "wheels[0]",
+     "on": "lanes[0]",
+     "from": "-y"
+    },
+    {
+     "add": "wheels[1]",
+     "on": "lanes[1]",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Put a servo behind each lane",
+   "note": "Set each servo to its middle first, and number them 1 and 2.\nGlue a hall sensor in the small hole.",
+   "moves": [
+    {
+     "add": "servos[0]",
+     "on": "lanes[0]",
+     "from": "+y"
+    },
+    {
+     "add": "servos[1]",
+     "on": "lanes[1]",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Put the beam sensors on the chute",
+   "note": "Two pairs look across it. One half of the third pair goes on the back, over the hatch's small hole.",
+   "moves": [
+    {
+     "add": [
+      "beams_left[2]"
+     ],
+     "on": "chute",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "beams_right[0]",
+      "beams_right[1]"
+     ],
+     "on": "chute",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "beams_left[0]",
+      "beams_left[1]"
+     ],
+     "on": "chute",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the tray and chute",
+   "note": "Fix the tray first. The chute sits just above it.\nIt takes five wood screws. Two, #8 × 1 5/8 inch, go through the back of the hatch's round housing, so fit them before the hatch, with their heads flush.",
+   "moves": [
+    {
+     "add": "tray",
+     "on": "back",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "chute",
+     "on": "back",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the cubby",
+   "note": "Glue the two boards together, and slide them in.\nPut two screws up through the box's bottom and two in through its right side.\nGlue the thin printed lip to the box's front edges. Leave no gap over 5 mm.",
+   "moves": [
+    {
+     "add": "cubby_side",
+     "on": "bottom",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "cubby_top",
+     "on": "side_right",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "cubby",
+     "on": "bottom",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the hatch",
+   "note": "Slide it in with its pocket up. It must turn half a turn and stop at each end.\nPut all four M3 × 16 screws in the front plate, at least 10 mm into the posts. The lower two need tamper-resistant heads.\nPull hard on the knob. Nothing may move.\nThe last beam sensor goes on the front plate, over the small hole.\nThat beam is clear only when the hatch is home and empty.",
+   "moves": [
+    {
+     "add": "hatch",
+     "on": "chute",
+     "from": "-y"
+    },
+    {
+     "add": "hatch_front",
+     "on": "chute",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "beams_right[2]"
+     ],
+     "on": "hatch_front",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the two lanes",
+   "moves": [
+    {
+     "add": "lanes[0]",
+     "on": "back",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "lanes[1]",
+     "on": "back",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Put EMPTY tubes in both lanes",
+   "note": "No medicine yet. Keep medicine locked up elsewhere until every check passes.",
+   "moves": [
+    {
+     "add": [
+      "next_tubes[0]",
+      "next_caps[0]"
+     ],
+     "on": "wheels[0]",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "waiting_tubes[0]",
+      "waiting_tubes[1]",
+      "waiting_tubes[2]",
+      "waiting_caps[0]",
+      "waiting_caps[1]",
+      "waiting_caps[2]"
+     ],
+     "on": "lanes[0]",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "next_tubes[1]",
+      "next_caps[1]"
+     ],
+     "on": "wheels[1]",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "waiting_tubes[3]",
+      "waiting_tubes[4]",
+      "waiting_tubes[5]",
+      "waiting_caps[3]",
+      "waiting_caps[4]",
+      "waiting_caps[5]"
+     ],
+     "on": "lanes[1]",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Screw the lane cover on",
+   "note": "Use all eight screws.",
+   "moves": [
+    {
+     "add": "cover",
+     "on": "lanes[0]",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "cuff",
+     "on": "cubby",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Join the door halves",
+   "note": "Glue the seam, then glue the two splices behind it.\nFill the engraved emergency numbers with white paint and wipe the face.",
+   "moves": [
+    {
+     "add": "door_top",
+     "on": "door_low",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "splice_left",
+      "splice_right"
+     ],
+     "on": "door_low",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Clamp the monitor in the door",
+   "note": "Line the lip and the bars with thin foam.\nTighten only until it can't slide.",
+   "moves": [
+    {
+     "add": "monitor",
+     "on": "door_low",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "bar_low",
+      "bar_high"
+     ],
+     "on": "monitor",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the webcam, shutter and lock",
+   "note": "Hold the webcam on its shelves with foam and a cable tie.",
+   "moves": [
+    {
+     "add": "webcam",
+     "on": "door_top",
+     "from": "+y"
+    },
+    {
+     "add": "shutter",
+     "on": "eye_trim",
+     "from": "+y"
+    },
+    {
+     "add": "eye_trim",
+     "on": "door_top",
+     "from": "-y"
+    },
+    {
+     "add": "lock",
+     "on": "door_top",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Hang the door",
+   "note": "Hold the closed door in place on the box.\nA tamper-resistant M4 × 60 bolt and lock nut go through each hinge. Glue each nut.\nLeave a loop in the cables so nothing pulls tight.\nTwo tamper-resistant screws hold the bottom edge.",
+   "moves": [
+    {
+     "add": "door_low",
+     "on": "side_left",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the drop-down panel",
+   "note": "Slide a 2 mm pin in from each side, and glue its outer end so it can't be pulled out.\nAdd the push catch, and a short ribbon at each end that stops it at level.\nKeep each ribbon under 110 mm.",
+   "moves": [
+    {
+     "add": "flap",
+     "on": "door_low",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Hang the side cups",
+   "note": "Stand the oral thermometer in its case in the small cup. Measure your case first, since its size here is a guess.\nClean the thermometer before and after each use.",
+   "moves": [
+    {
+     "add": "caddy",
+     "on": "side_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "arm_cuff",
+      "thermometer"
+     ],
+     "on": "caddy",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Cover the cables",
+   "note": "Clip the three cables in a flat cord cover down the wall, with no loose loops.\nAdd a strain relief under the box, so a tug can't reach the plugs.\nFix the power bricks up off the floor, out of a child's reach, with air round them.",
+   "show": [
+    "cable_plate",
+    "bottom"
+   ]
+  },
+  {
+   "title": "Test it with empty tubes",
+   "note": "Drop each lane 50 times with no medicine in it, and turn the hatch each time.\nTry it with a tube left in the hatch, the hatch half turned, a lane empty, and the power pulled mid-drop. It must refuse each time.",
+   "show": [
+    "lanes",
+    "hatch",
+    "tray"
+   ]
+  },
+  {
+   "title": "Try to reach the pills",
+   "note": "Switch the power off and open the drop-down panel.\nTurn the hatch slowly while you push a bent wire and a child-sized finger probe in from the tray.\nNeither may touch a pill wheel at any angle. If one does, don't put medicine in it.",
+   "show": [
+    "hatch",
+    "tray"
+   ]
+  },
+  {
+   "title": "Check the heat",
+   "note": "Run a video call for two hours with the door shut.\nThe clock's reading by the lanes must stay under 30 °C.\nBlock the fan and check that it warns you and locks the medicine.",
+   "show": [
+    "fan",
+    "clock_box"
+   ]
+  },
+  {
+   "title": "Load the ibuprofen lane",
+   "note": "Only if every check above passed.\nNo child-resistant packets, no medicine. Never load loose tablets.\nUnlock the door, and take off the lane cover and the tubes.\nPut exactly ONE sealed 200 mg ibuprofen tablet in each tube.\nNever use two-tablet ibuprofen packets.\nAsk a second person to check every tube.",
+   "show": [
+    "next_tubes[0]",
+    "waiting_tubes[0]",
+    "waiting_tubes[1]",
+    "waiting_tubes[2]"
+   ]
+  },
+  {
+   "title": "Load the acetaminophen lane",
+   "note": "No child-resistant packets, no medicine. Never load loose tablets.\nPut exactly TWO sealed 325 mg acetaminophen tablets in each tube.\nAsk a second person to check every tube.",
+   "show": [
+    "next_tubes[1]",
+    "waiting_tubes[3]",
+    "waiting_tubes[4]",
+    "waiting_tubes[5]"
+   ]
+  },
+  {
+   "title": "Screw the lane cover back on",
+   "note": "Put all eight screws back, after this and every refill.",
+   "show": [
+    "cover"
+   ]
+  },
+  {
+   "title": "Shut and lock the door",
+   "note": "Refit the two tamper-resistant screws at the door's bottom edge, now and after every refill.\nTurn the key, pull hard on the door, and lock the key and the driver bit away.",
+   "show": [
+    "door_low",
+    "door_top",
+    "lock"
+   ]
+  }
+ ],
+ "flexible": [
+  "lock"
+ ]
+}

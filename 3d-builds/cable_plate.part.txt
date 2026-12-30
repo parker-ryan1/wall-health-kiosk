@@ -1,0 +1,11 @@
+partdown 3
+part "Cable plate" {
+  material "ABS-like resin" (density: 1180 kg/m3)
+  color "#c9d3cd"
+  made by print(process: "SLA")
+  or made by print, material "PETG"
+  // Screws under the cable hole once the plugs are through. Three narrow slots hold the cables and keep fingers and small things out.
+  sketch plan on xy(-4.7 mm) { disc = circle(d: 44 mm, center: [-100 mm, -31 mm]) - slot(from: [-100 mm, -25 mm], to: [-100 mm, 0], width: 5 mm) - slot(from: [-105.2 mm, -34 mm], to: [-125 mm, -45.4 mm], width: 5 mm) - slot(from: [-94.8 mm, -34 mm], to: [-75 mm, -45.4 mm], width: 5 mm) - repeat(circle(d: 3.4 mm), at: [[-114 mm, -22.9 mm], [-86 mm, -22.9 mm], [-100 mm, -47.2 mm]]) }
+  disc = extrude(plan, 2.4 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

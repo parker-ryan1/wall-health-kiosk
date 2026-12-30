@@ -1,0 +1,11 @@
+partdown 3
+part "Servo power switch" {
+  mass 3 g
+  color "#1f6a3f"
+  bought
+  designation "Pololu 2810 MOSFET switch"
+  // rough: the size is a guess.
+  sketch plan on xy { board = rect(16 mm, 18 mm, corner: 1 mm) }
+  board = extrude(plan, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

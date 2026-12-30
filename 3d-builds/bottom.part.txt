@@ -1,0 +1,17 @@
+partdown 3
+part "Bottom" {
+  use back = part("back.part")
+  material "Birch plywood" (density: 640 kg/m3, modulus: 6 GPa, yield: 14 MPa, ultimate: 30 MPa)
+  color "#ecebe6"
+  made by saw then drill then coat
+  or made by cnc_router
+  // Air for the medicine side comes in through the small holes, and the low-voltage cables through the large one.
+  sketch plan on xy(8 mm) {
+    board = rect(back.width, 108 mm + back.thick, center: [0, -126 mm + (108 mm + back.thick) / 2])
+    vents = repeat(circle(d: 5 mm), at: grid(center: [-45 mm, -29 mm], count: [8, 3], step: [9 mm, 9 mm]))
+    cable = circle(d: 20 mm, center: [-100 mm, -31 mm])
+    outline = board - vents - cable
+  }
+  board = extrude(plan, back.thick, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

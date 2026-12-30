@@ -1,0 +1,11 @@
+partdown 3
+part "USB-C power socket" {
+  mass 2 g
+  color "#23282b"
+  bought
+  designation "Adafruit 4090 USB-C breakout"
+  // rough: the size is a guess.
+  sketch plan on xy { board = rect(20 mm, 16 mm, corner: 1 mm) }
+  board = extrude(plan, 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
